@@ -22,7 +22,7 @@ type WorkItem = {
 };
 
 // Home shows only these two; the full list lives on /work.
-const homeWork = ["ams-assistant", "netiquette-cloud-erp"];
+const homeWork = ["neta", "netiquette-cloud-erp"];
 
 const SEO = {
   en: {

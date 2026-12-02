@@ -20,6 +20,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // AMS Assistant was renamed to Neta — keep the old URL working for anyone
+  // with it bookmarked or indexed.
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|id)/work/ams-assistant",
+        destination: "/:locale/work/neta",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withNextIntl(withMDX(nextConfig));

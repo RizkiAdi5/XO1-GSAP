@@ -15,7 +15,7 @@ export type CaseStudyMeta = {
 // finance-system stays here so /work/finance-system keeps working, but it's
 // no longer in featuredWork — it's linked from the "More projects" archive.
 export const caseStudySlugs = [
-  "ams-assistant",
+  "neta",
   "netiquette-cloud-erp",
   "dikita-laundry",
   "pufa-compsci",

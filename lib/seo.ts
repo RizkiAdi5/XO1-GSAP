@@ -10,7 +10,7 @@ const OG_IMAGE = { url: "/images/neta2.png", width: 870, height: 766 };
 /**
  * Shared metadata shape for every page: canonical + en/id hreflang
  * alternates, Open Graph and Twitter card. `path` is locale-less
- * (e.g. "/work/ams-assistant", "" for home).
+ * (e.g. "/work/neta", "" for home).
  */
 export function buildMetadata({
   locale,
