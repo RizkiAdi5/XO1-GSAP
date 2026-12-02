@@ -1,9 +1,12 @@
+import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
+import TodoNote from "@/components/ui/TodoNote";
+
 export const metadata = {
   title: "Netiquette Cloud ERP",
-  role: "Software Developer & Indonesia Market Lead",
+  role: "Software Developer & Indonesia Market Lead · Netiquette Asia",
   tags: ["CLOUD ERP", "AKUNTANSI"],
   period: "Agu 2025 – Sekarang",
-  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol"],
+  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol (IMDA InvoiceNow)"],
   summary:
     "Cloud ERP dan software akuntansi SaaS multi-tenant (AMS) yang dipakai di 4 negara Asia Tenggara.",
   results: [
@@ -11,25 +14,90 @@ export const metadata = {
     "70% input data invoice manual berkurang (OCR)",
     "70+ layar dimodernisasi",
   ],
+  atGlance: [
+    { value: "70+", label: "layar dibangun ulang" },
+    { value: "80%", label: "transaksi lebih cepat (POS)" },
+    { value: "70%", label: "input invoice manual berkurang (OCR)" },
+    { value: "4", label: "negara Asia Tenggara" },
+  ],
+  toc: ["Konteks", "Yang dibangun", "Cara kerja", "Keputusan penting", "Hasil"],
 };
 
-## Masalahnya
+## Konteks
 
-AMS berjalan di atas 70+ layar akuntansi dan inventaris lama dengan layout yang tidak konsisten, input invoice manual, dan belum ada modul point-of-sale — sambil onboarding klien di Singapura, Malaysia, Indonesia, dan lainnya, masing-masing dengan aturan e-invoicing sendiri.
+Cloud ERP dan software akuntansi SaaS multi-tenant (AMS) yang dipakai di 4 negara Asia Tenggara. Saya bergabung sebagai intern dan sekarang bekerja remote, dengan jam kerja fleksibel, sebagai Software Developer & AI Implementor; dari Apr–Nov 2026 saya juga memimpin pasar Indonesia.
 
 ## Yang dibangun
 
-- Membangun ulang 70+ layar akuntansi dan inventaris lama menjadi UI responsif, didukung UI component library yang menstandarkan layout, form, dan interaksi.
-- Membangun modul Point of Sale (POS) dengan sinkronisasi real-time ke Inventory dan Accounting.
-- Membangun pipeline OCR yang mengekstrak data invoice ke sistem akuntansi, plus perbandingan invoice dan chatbot website.
-- Mendesain ulang dashboard AMS: ringkasan KPI (Cash & Bank, Revenue, Total Costs, Net Profit), Cash Flow, Profit & Loss, Expense Breakdown, dan Revenue vs. Costs.
-- Meningkatkan journal entry, rekonsiliasi, dan reporting real-time (ColdFusion/SQL), serta memelihara integrasi e-invoicing Peppol (IMDA InvoiceNow).
-- Onboarding klien Singapura ke InvoiceNow untuk kebutuhan GST IRAS, dan mendokumentasikan isu umum untuk tim support.
+### 1. Modernisasi front-end
 
-## Peran saya
+Membangun ulang 70+ layar akuntansi dan inventaris lama menjadi UI responsif, dan membangun UI component library yang menstandarkan layout, form, dan interaksi di semua modul yang dibangun ulang.
 
-Sebagai Indonesia Market Lead (Apr–Nov 2026), memimpin Marketing & Sales, Technical Support, dan IT, mendukung presentasi sales, mengawasi onboarding klien, dan mengubah kebutuhan klien lokal jadi fitur produk.
+### 2. Modul POS
+
+Modul Point of Sale dengan sinkronisasi real-time ke Inventory dan Accounting. Hasil: transaksi 80% lebih cepat.
+
+### 3. Pipeline OCR invoice
+
+Mengekstrak data invoice ke sistem akuntansi. Hasil: input data manual berkurang 70%. Juga merilis perbandingan invoice dan chatbot website.
+
+### 4. Core akuntansi & e-invoicing
+
+Meningkatkan journal entry, rekonsiliasi, dan reporting real-time di codebase ColdFusion/SQL; memelihara integrasi Peppol (IMDA InvoiceNow); onboarding klien Singapura ke InvoiceNow untuk kebutuhan GST IRAS dan mendokumentasikan isu umum beserta solusinya untuk tim support.
+
+### 5. Desain ulang dashboard
+
+Ringkasan KPI (Cash & Bank, Revenue, Total Costs, Net Profit), Cash Flow, Profit & Loss, Expense Breakdown, Revenue vs. Costs.
+
+### Leadership (Indonesia Market Lead, Apr–Nov 2026)
+
+Memimpin Marketing & Sales, Technical Support, dan IT; mendukung presentasi sales ERP, akuntansi, dan POS ke prospek; mengawasi onboarding klien dan penyelesaian isu teknis; menghubungkan tim Indonesia dengan perusahaan dan mengubah kebutuhan klien lokal jadi fitur produk.
+
+## Cara kerja
+
+<FlowDiagram
+  steps={["Penjualan di POS"]}
+  split={{
+    afterIndex: 0,
+    branches: ["Inventory: stok berkurang", "Accounting: journal entry diposting"],
+    rejoinLabel: "Dashboard & laporan diperbarui real-time",
+  }}
+  caption="Satu transaksi, dicatat sekali, mengalir otomatis ke stok dan pembukuan."
+  ariaLabel="Sinkronisasi POS: satu penjualan di POS secara bersamaan mengurangi stok inventory dan memposting journal entry akuntansi, lalu dashboard dan laporan diperbarui real-time."
+/>
+
+<FlowDiagram
+  steps={[
+    "Dokumen invoice",
+    "OCR mengekstrak data invoice",
+    "Data dipetakan ke sistem akuntansi",
+    "User mereview",
+    "Diposting",
+  ]}
+  caption="OCR menghilangkan langkah input manual; user tetap mengonfirmasi sebelum posting."
+  ariaLabel="Pipeline OCR invoice: dokumen invoice, OCR mengekstrak data invoice, data dipetakan ke sistem akuntansi, user mereview, diposting."
+/>
+
+<TodoNote>TODO(rizki): konfirmasi langkah review dan OCR engine/pendekatan apa yang dipakai; hapus langkah review kalau tidak ada.</TodoNote>
+
+<FlowDiagram
+  steps={[
+    "Klien Singapura",
+    "Onboarding ke InvoiceNow (Peppol)",
+    "Invoice dikirim lewat jaringan Peppol",
+    "Memenuhi kebutuhan GST IRAS",
+  ]}
+  branch={{ afterIndex: 3, label: "Isu umum didokumentasikan untuk tim support" }}
+  caption="Onboarding e-invoicing untuk kebutuhan GST IRAS."
+  ariaLabel="Onboarding e-invoicing: klien Singapura onboarding ke InvoiceNow lewat Peppol, invoice dikirim lewat jaringan Peppol, memenuhi kebutuhan GST IRAS. Catatan samping: isu umum didokumentasikan untuk tim support."
+/>
+
+## Keputusan penting
+
+<TodoNote>TODO(rizki): 2–3 keputusan dengan kata-kata kamu sendiri, misalnya kenapa pakai shared component library, gimana pendekatan modernisasi layar lama tanpa merusak logika akuntansi.</TodoNote>
 
 ## Hasil
 
-80% transaksi lebih cepat (POS) · 70% input data invoice manual berkurang (OCR) · 70+ layar dimodernisasi
+80% transaksi lebih cepat (POS) · 70% input data invoice manual berkurang (OCR) · 70+ layar dimodernisasi · klien Singapura onboarding ke InvoiceNow.
+
+*Tanpa screenshot aplikasi AMS — layarnya memuat data dan kredensial klien.*

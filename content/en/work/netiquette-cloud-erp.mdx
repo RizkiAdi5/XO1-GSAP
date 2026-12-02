@@ -1,9 +1,12 @@
+import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
+import TodoNote from "@/components/ui/TodoNote";
+
 export const metadata = {
   title: "Netiquette Cloud ERP",
-  role: "Software Developer & Indonesia Market Lead",
+  role: "Software Developer & Indonesia Market Lead · Netiquette Asia",
   tags: ["CLOUD ERP", "ACCOUNTING"],
   period: "Aug 2025 – Present",
-  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol"],
+  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol (IMDA InvoiceNow)"],
   summary:
     "A multi-tenant cloud ERP and accounting SaaS (AMS) used across 4 Southeast Asian markets.",
   results: [
@@ -11,25 +14,90 @@ export const metadata = {
     "70% less manual invoice data entry (OCR)",
     "70+ screens modernized",
   ],
+  atGlance: [
+    { value: "70+", label: "screens rebuilt" },
+    { value: "80%", label: "faster transactions (POS)" },
+    { value: "70%", label: "less manual invoice entry (OCR)" },
+    { value: "4", label: "Southeast Asian markets" },
+  ],
+  toc: ["Context", "What I built", "How it works", "Key decisions", "Results"],
 };
 
-## The problem
+## Context
 
-AMS ran on 70+ legacy accounting and inventory screens with inconsistent layouts, manual invoice entry, and no point-of-sale module — all while onboarding clients across Singapore, Malaysia, Indonesia and beyond, each with their own e-invoicing rules.
+A multi-tenant cloud ERP and accounting SaaS (AMS) used across 4 Southeast Asian markets. I joined as an intern and now work remotely, with flexible hours, as Software Developer & AI Implementor; from Apr–Nov 2026 I also led the Indonesia market.
 
 ## What I built
 
-- Rebuilt 70+ legacy accounting and inventory screens into responsive UIs, backed by a reusable UI component library that standardized layouts, forms and interactions.
-- Built the Point of Sale (POS) module with real-time sync to Inventory and Accounting.
-- Built an OCR pipeline that extracts invoice data into the accounting system, plus invoice comparison and a website chatbot.
-- Redesigned the AMS dashboard: KPI overview (Cash & Bank, Revenue, Total Costs, Net Profit), Cash Flow, Profit & Loss, Expense Breakdown and Revenue vs. Costs.
-- Enhanced journal entry, reconciliation and real-time reporting (ColdFusion/SQL), and maintained the Peppol (IMDA InvoiceNow) e-invoicing integration.
-- Onboarded Singapore clients to InvoiceNow for the IRAS GST requirement, and documented common issues for the support team.
+### 1. Front-end modernization
 
-## My role
+Rebuilt 70+ legacy accounting and inventory screens into responsive UIs, and built a reusable UI component library that standardized layouts, forms and interactions across all rebuilt modules.
 
-As Indonesia Market Lead (Apr–Nov 2026), led Marketing & Sales, Technical Support and IT, supported sales presentations, oversaw client onboarding, and turned local client needs into product features.
+### 2. POS module
+
+A Point of Sale module with real-time sync to Inventory and Accounting. Result: transactions 80% faster.
+
+### 3. OCR invoice pipeline
+
+Extracts invoice data into the accounting system. Result: 70% less manual data entry. Also delivered invoice comparison and a website chatbot.
+
+### 4. Accounting core & e-invoicing
+
+Enhanced journal entry, reconciliation and real-time reporting in the ColdFusion/SQL codebase; maintained the Peppol (IMDA InvoiceNow) integration; onboarded Singapore clients to InvoiceNow for the IRAS GST requirement and documented common issues and fixes for the support team.
+
+### 5. Dashboard redesign
+
+KPI overview (Cash & Bank, Revenue, Total Costs, Net Profit), Cash Flow, Profit & Loss, Expense Breakdown, Revenue vs. Costs.
+
+### Leadership (Indonesia Market Lead, Apr–Nov 2026)
+
+Led Marketing & Sales, Technical Support and IT; supported sales presentations of ERP, accounting and POS to prospects; oversaw client onboarding and technical issue resolution; linked the Indonesia team with the company and turned local client needs into product features.
+
+## How it works
+
+<FlowDiagram
+  steps={["Sale at the POS"]}
+  split={{
+    afterIndex: 0,
+    branches: ["Inventory: stock reduced", "Accounting: journal entry posted"],
+    rejoinLabel: "Dashboard & reports updated in real time",
+  }}
+  caption="One transaction, recorded once, flows to stock and books automatically."
+  ariaLabel="POS sync: a sale at the POS simultaneously reduces inventory stock and posts an accounting journal entry, then the dashboard and reports update in real time."
+/>
+
+<FlowDiagram
+  steps={[
+    "Invoice document",
+    "OCR extracts invoice data",
+    "Data mapped into the accounting system",
+    "User reviews",
+    "Posted",
+  ]}
+  caption="OCR removes the manual typing step; a person still confirms before posting."
+  ariaLabel="OCR invoice pipeline: invoice document, OCR extracts invoice data, data mapped into the accounting system, user reviews, posted."
+/>
+
+<TodoNote>TODO(rizki): confirm the review step and which OCR engine/approach was used; remove the review step if it does not exist.</TodoNote>
+
+<FlowDiagram
+  steps={[
+    "Singapore client",
+    "Onboarding to InvoiceNow (Peppol)",
+    "Invoices sent through the Peppol network",
+    "Meets IRAS GST requirement",
+  ]}
+  branch={{ afterIndex: 3, label: "Common issues documented for the support team" }}
+  caption="E-invoicing onboarding for the IRAS GST requirement."
+  ariaLabel="E-invoicing onboarding: Singapore client onboarded to InvoiceNow over Peppol, invoices sent through the Peppol network, meeting the IRAS GST requirement. Side note: common issues documented for the support team."
+/>
+
+## Key decisions
+
+<TodoNote>TODO(rizki): 2–3 decisions in your own words, e.g. why a shared component library, how you approached modernizing legacy screens without breaking accounting logic.</TodoNote>
 
 ## Results
 
-80% faster transactions (POS) · 70% less manual invoice data entry (OCR) · 70+ screens modernized
+80% faster transactions (POS) · 70% less manual invoice data entry (OCR) · 70+ screens modernized · Singapore clients onboarded to InvoiceNow.
+
+*No screenshots of the AMS app — its screens carry client data and credentials.*
