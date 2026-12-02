@@ -5,8 +5,7 @@ export const SITE_NAME = "Rizki Adi Prasetyo";
 
 type Locale = "en" | "id";
 
-// 1200x630 (standard OG size), cropped+padded from public/images/NETA.jpeg.
-const OG_IMAGE = { url: "/images/og-image.jpg", width: 1200, height: 630 };
+const OG_IMAGE = { url: "/images/neta2.png", width: 870, height: 766 };
 
 /**
  * Shared metadata shape for every page: canonical + en/id hreflang
