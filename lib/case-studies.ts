@@ -15,6 +15,8 @@ export type CaseStudyMeta = {
    * the plain results grid instead.
    */
   atGlance?: { value: string; label: string }[];
+  /** Shown beside the header on desktop, below it on mobile. */
+  heroImage?: { src: string; alt: string };
   /** Section heading labels, in order — must exactly match the mdx body's
    * h2 text (same locale), since the TOC and the heading ids are both
    * derived from this same string via slugifyHeading. */

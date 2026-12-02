@@ -1,11 +1,11 @@
 import { FlowDiagram, LayerDiagram, CapabilityGrid } from "@/components/ui/CaseStudyDiagram";
-import TodoNote from "@/components/ui/TodoNote";
 
 export const metadata = {
   title: "Neta — Netiquette AI (Beta)",
   role: "AI Implementor · Netiquette Asia",
   tags: ["AI ASSISTANT", "CLOUD ERP", "ACCOUNTING"],
   period: "2026 – in development",
+  heroImage: { src: "/images/neta2.png", alt: "Neta, the Netiquette AI mascot" },
   stack: ["DeepSeek API (Flash)", "ColdFusion", "SQL", "In-app chat panel"],
   summary:
     "Neta (formerly AMS Assistant) is the in-app AI assistant inside Netiquette's multi-tenant cloud accounting ERP: plain-language questions answered from a company's own data, with 22 read-only capabilities and strict guardrails.",
@@ -28,11 +28,6 @@ export const metadata = {
     "My role",
   ],
 };
-
-{/* TODO(rizki): public/work/neta/neta-hero.png is missing — drop the mascot
-file there and I'll wire it in next to (desktop) / below (mobile) the
-header, with alt "Neta, the Netiquette AI mascot". Not drawing a
-placeholder in its place. */}
 
 ## The problem
 
@@ -97,7 +92,7 @@ An in-app AI assistant. Users ask in plain language and get answers from their o
 - **Answer + report link:** every answer points to the source report so users can check it themselves.
 - **Strict scope:** opinion, forecasting and business-advice questions go to Support instead of being answered by AI.
 
-<TodoNote>TODO(rizki): optional 2–3 sentences in your own words on the hardest part of building it.</TodoNote>
+The hardest part was proactive problem detection: finding the issues Neta needed to help with before the customer even noticed them, without the customer ever having to point them out. By the time a customer reported something, we already knew how to solve it.
 
 ## Results
 

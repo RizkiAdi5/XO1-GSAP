@@ -1,11 +1,11 @@
 import { FlowDiagram, LayerDiagram, CapabilityGrid } from "@/components/ui/CaseStudyDiagram";
-import TodoNote from "@/components/ui/TodoNote";
 
 export const metadata = {
   title: "Neta — Netiquette AI (Beta)",
   role: "AI Implementor · Netiquette Asia",
   tags: ["AI ASSISTANT", "CLOUD ERP", "ACCOUNTING"],
   period: "2026 – dalam pengembangan",
+  heroImage: { src: "/images/neta2.png", alt: "Neta, maskot Netiquette AI" },
   stack: ["DeepSeek API (Flash)", "ColdFusion", "SQL", "Panel chat in-app"],
   summary:
     "Neta (sebelumnya AMS Assistant) adalah asisten AI di dalam ERP akuntansi cloud multi-tenant Netiquette: pertanyaan sehari-hari dijawab dari data perusahaan sendiri, dengan 22 kemampuan read-only dan guardrail ketat.",
@@ -28,11 +28,6 @@ export const metadata = {
     "Peran saya",
   ],
 };
-
-{/* TODO(rizki): public/work/neta/neta-hero.png belum ada — taruh file
-maskotnya di situ, nanti saya pasang di samping (desktop) / di bawah
-(mobile) header, alt "Neta, maskot Netiquette AI". Tidak bikin placeholder
-pengganti. */}
 
 ## Masalahnya
 
@@ -97,7 +92,7 @@ Asisten AI di dalam aplikasi. User bertanya dengan bahasa sehari-hari dan mendap
 - **Jawaban + link laporan:** setiap jawaban menunjuk ke laporan sumbernya supaya user bisa mengecek sendiri.
 - **Lingkup ketat:** pertanyaan opini, forecast, dan saran bisnis diarahkan ke Support, bukan dijawab AI.
 
-<TodoNote>TODO(rizki): opsional, 2–3 kalimat dengan kata-kata kamu sendiri soal bagian tersulit membangunnya.</TodoNote>
+Bagian tersulitnya adalah mendeteksi masalah secara proaktif: menemukan masalah yang perlu dibantu Neta sebelum customer sendiri menyadarinya, tanpa customer perlu melaporkannya dulu. Begitu customer melapor, kami sudah tahu cara menyelesaikannya.
 
 ## Hasil
 

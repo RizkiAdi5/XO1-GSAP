@@ -59,34 +59,44 @@ export default async function CaseStudyPage({
 
   const header = (
     <>
-      <p className="text-sm text-muted">
-        {metadata.role} · {metadata.period}
-        {metadata.team ? ` · ${metadata.team}` : ""}
-      </p>
-      <h1 className="mt-2 text-4xl text-ink md:text-6xl">{metadata.title}</h1>
-      <p className="mt-4 text-lg text-muted">{metadata.summary}</p>
+      <div className={metadata.heroImage ? "md:flex md:items-start md:gap-10" : undefined}>
+        <div className="md:flex-1">
+          <p className="text-sm text-muted">
+            {metadata.role} · {metadata.period}
+            {metadata.team ? ` · ${metadata.team}` : ""}
+          </p>
+          <h1 className="mt-2 text-4xl text-ink md:text-6xl">{metadata.title}</h1>
+          <p className="mt-4 text-lg text-muted">{metadata.summary}</p>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        {metadata.stack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-ui border border-line px-2 py-1 text-xs text-muted"
-          >
-            {tech}
-          </span>
-        ))}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {metadata.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-ui border border-line px-2 py-1 text-xs text-muted"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          {metadata.liveUrl && (
+            <a
+              href={metadata.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-accent underline underline-offset-2"
+            >
+              View live →
+            </a>
+          )}
+        </div>
+
+        {metadata.heroImage && (
+          <picture className="mt-6 block w-48 shrink-0 md:mt-0">
+            <img src={metadata.heroImage.src} alt={metadata.heroImage.alt} className="w-full" />
+          </picture>
+        )}
       </div>
-
-      {metadata.liveUrl && (
-        <a
-          href={metadata.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-block text-accent underline underline-offset-2"
-        >
-          View live →
-        </a>
-      )}
 
       {metadata.atGlance ? (
         <AtGlance items={metadata.atGlance} />
