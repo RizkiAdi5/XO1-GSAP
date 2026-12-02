@@ -9,12 +9,20 @@ type WordRotatorProps = {
   /** Seconds each word stays visible before rotating to the next. */
   interval?: number;
   className?: string;
+  /**
+   * Text appended after each word for textContent extraction only (visually
+   * invisible — only one word shows at a time). Same length as `words`;
+   * defaults to a plain space per word. Use this to make the underlying
+   * sentence read correctly, e.g. ["together: ", "great, ", "real, ", "lasting."].
+   */
+  wordSeparators?: string[];
 };
 
 export default function WordRotator({
   words,
   interval = 2,
   className = "",
+  wordSeparators,
 }: WordRotatorProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const trackRef = useRef<HTMLSpanElement>(null);
@@ -139,7 +147,7 @@ export default function WordRotator({
           // layout and measurement, but still separates words for textContent
           // extraction (crawlers, AI summarizers) — otherwise they read back
           // to back ("buildshiplaunchgrow").
-          " ",
+          wordSeparators?.[i] ?? " ",
         ])}
       </span>
     </span>

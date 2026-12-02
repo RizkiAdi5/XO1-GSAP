@@ -88,11 +88,11 @@ Asisten AI di dalam aplikasi. User bertanya dengan bahasa sehari-hari dan mendap
 
 - **Read-only by design:** asisten tidak bisa create, edit, atau delete transaksi, jadi jawaban yang salah tidak akan pernah mengubah pembukuan.
 - **Angka dari database, bukan dari model:** model memilih kapabilitas dan menjelaskan hasilnya; angkanya sendiri di-query.
-- **Model DeepSeek Flash:** dipilih karena biayanya rendah, penting untuk fitur yang tersedia di semua tenant.
+- **Model DeepSeek Flash:** dipilih karena biayanya rendah, penting untuk fitur yang direncanakan untuk setiap tenant.
 - **Jawaban + link laporan:** setiap jawaban menunjuk ke laporan sumbernya supaya user bisa mengecek sendiri.
 - **Lingkup ketat:** pertanyaan opini, forecast, dan saran bisnis diarahkan ke Support, bukan dijawab AI.
 
-Bagian tersulitnya adalah mendeteksi masalah secara proaktif: menemukan masalah yang perlu dibantu Neta sebelum customer sendiri menyadarinya, tanpa customer perlu melaporkannya dulu. Begitu customer melapor, kami sudah tahu cara menyelesaikannya.
+Bagian tersulit adalah membuat asisten AI yang cukup bisa dipercaya untuk akuntansi. Angka yang salah dalam jawaban keuangan lebih buruk daripada tidak menjawab, jadi Neta tidak pernah membuat angka sendiri: ia memilih kemampuan yang tepat, mengambil data dari database sesuai perusahaan dan hak akses pengguna, lalu menjelaskan hasilnya dengan link ke report sumber. Menjaga jawaban selalu dalam bahasa pengguna masih terus diperbaiki.
 
 ## Hasil
 

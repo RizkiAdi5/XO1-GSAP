@@ -88,11 +88,11 @@ An in-app AI assistant. Users ask in plain language and get answers from their o
 
 - **Read-only by design:** the assistant cannot create, edit or delete transactions, so a wrong answer can never change the books.
 - **Numbers from the database, never from the model:** the model chooses the capability and explains the result; the figures themselves are queried.
-- **DeepSeek Flash model:** chosen because it is low-cost, which matters for a feature available to every tenant.
+- **DeepSeek Flash model:** chosen because it is low-cost, which matters for a feature planned for every tenant.
 - **Answer + report link:** every answer points to the source report so users can check it themselves.
 - **Strict scope:** opinion, forecasting and business-advice questions go to Support instead of being answered by AI.
 
-The hardest part was proactive problem detection: finding the issues Neta needed to help with before the customer even noticed them, without the customer ever having to point them out. By the time a customer reported something, we already knew how to solve it.
+The hardest part was making an AI assistant trustworthy enough for accounting. A wrong number in a financial answer is worse than no answer, so Neta never generates figures itself: it picks the right capability, queries the database within the user's company and role permissions, and explains the result with a link to the source report. Keeping answers consistently in the user's language is still a work in progress.
 
 ## Results
 

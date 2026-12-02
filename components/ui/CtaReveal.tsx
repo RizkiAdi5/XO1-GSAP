@@ -77,6 +77,12 @@ export default function CtaReveal() {
   );
 
   const words = t.raw("footer.ctaWords") as string[];
+  // Only one word is ever visible at a time, so the underlying sentence
+  // (view-source, copy/paste, a text-extracting crawler) needs its own
+  // punctuation: "together: great, real, lasting." instead of a run-on.
+  const wordSeparators = words.map((_, i) =>
+    i === 0 ? ": " : i === words.length - 1 ? "." : ", "
+  );
 
   return (
     <div ref={wrapRef} className="relative z-10 -mt-[100vh] h-[200vh]">
@@ -92,7 +98,7 @@ export default function CtaReveal() {
 
         <div className={`relative w-full ${INSET_PX}`}>
           <p ref={titleRef} className="max-w-3xl text-3xl leading-tight text-ink md:text-6xl">
-            {t("footer.ctaPrefix")} <WordRotator words={words} className="text-accent" />
+            {t("footer.ctaPrefix")} <WordRotator words={words} wordSeparators={wordSeparators} className="text-accent" />
           </p>
 
           <Link

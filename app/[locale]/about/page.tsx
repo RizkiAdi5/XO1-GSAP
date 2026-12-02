@@ -13,12 +13,12 @@ import { buildMetadata } from "@/lib/seo";
 
 const SEO = {
   en: {
-    title: "About — Rizki Adi",
+    title: "About — Rizki Adi Prasetyo",
     description:
       "Software Developer & AI Implementor at Netiquette Asia. Experience, education and skills across ERP, accounting and AI assistants.",
   },
   id: {
-    title: "Tentang — Rizki Adi",
+    title: "Tentang — Rizki Adi Prasetyo",
     description:
       "Software Developer & AI Implementor di Netiquette Asia. Pengalaman, pendidikan, dan skill di ERP, akuntansi, dan asisten AI.",
   },

@@ -26,12 +26,12 @@ const homeWork = ["neta", "netiquette-cloud-erp"];
 
 const SEO = {
   en: {
-    title: "Rizki Adi — Software Developer & AI Implementor (ERP, Accounting)",
+    title: "Rizki Adi Prasetyo — Software Developer & AI Implementor (ERP, Accounting)",
     description:
       "Software Developer & AI Implementor in Jakarta. I build ERP, accounting and business systems, and AI assistants on real business data.",
   },
   id: {
-    title: "Rizki Adi — Software Developer & AI Implementor (ERP, Akuntansi)",
+    title: "Rizki Adi Prasetyo — Software Developer & AI Implementor (ERP, Akuntansi)",
     description:
       "Software Developer & AI Implementor di Jakarta. Saya membangun sistem ERP, akuntansi, dan bisnis, serta asisten AI di atas data bisnis nyata.",
   },

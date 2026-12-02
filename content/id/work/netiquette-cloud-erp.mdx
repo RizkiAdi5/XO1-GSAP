@@ -1,5 +1,4 @@
 import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
-import TodoNote from "@/components/ui/TodoNote";
 
 export const metadata = {
   title: "Netiquette Cloud ERP",
@@ -92,9 +91,10 @@ Memimpin Marketing & Sales, Technical Support, dan IT; mendukung presentasi sale
 
 ## Keputusan penting
 
+- **Satu component library sebelum merombak layar:** dengan 70+ layar yang dimodernisasi, menyeragamkan layout, form, dan interaksi lebih dulu membuat semua modul konsisten.
 - **Validasi manusia sebelum posting:** AI mengekstrak data invoice, tetapi tidak ada yang masuk ke pembukuan sebelum dicek user, sehingga tetap cepat tanpa risiko salah input.
-
-<TodoNote>TODO(rizki): 2–3 keputusan dengan kata-kata kamu sendiri, misalnya kenapa pakai shared component library, gimana pendekatan modernisasi layar lama tanpa merusak logika akuntansi.</TodoNote>
+- **Satu transaksi, dicatat sekali:** POS langsung tercatat ke Inventory dan Accounting secara real-time, sehingga stok dan pembukuan tidak perlu dicocokkan manual.
+- **Dokumentasikan masalah yang akan dihadapi support:** saat onboarding klien Singapura ke InvoiceNow, saya mendokumentasikan masalah berulang beserta solusinya untuk tim support.
 
 ## Hasil
 

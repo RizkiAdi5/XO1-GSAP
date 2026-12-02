@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, motionTokens } from "@/lib/motion";
+import { useIsClient } from "@/lib/use-is-client";
 
 type OdometerProps = {
   /** e.g. "70+", "1,000+", "80%" */
@@ -12,15 +13,25 @@ type OdometerProps = {
 
 export default function Odometer({ value, className = "" }: OdometerProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  // Before mount: a single plain span with the real value — exactly what a
+  // server response (view-source, a crawler, an AI summarizer that doesn't
+  // run JS) sees, nothing duplicated. After mount, this swaps to the sr-only
+  // + aria-hidden animated version below. Rendering both from the start
+  // would put the value twice into the raw HTML ("SoloSolo", "70+70+"), and
+  // the per-digit roll track would additionally spell out every 0-9 digit
+  // as plain text ("70+0123456789+").
+  const mounted = useIsClient();
   const chars = value.split("");
 
   useGSAP(
     () => {
-      if (!ref.current) return;
+      if (!mounted || !ref.current) return;
 
       const tracks = gsap.utils.toArray<HTMLElement>(
         ref.current.querySelectorAll("[data-odometer-track]")
       );
+      if (tracks.length === 0) return;
+
       const targetYPercent = (_i: number, target: Element) =>
         -Number((target as HTMLElement).dataset.digit) * 10;
 
@@ -50,8 +61,16 @@ export default function Odometer({ value, className = "" }: OdometerProps) {
 
       return () => mm.revert();
     },
-    { scope: ref, dependencies: [value] }
+    { scope: ref, dependencies: [value, mounted] }
   );
+
+  if (!mounted) {
+    return (
+      <span ref={ref} className={`inline-flex items-baseline ${className}`}>
+        {value}
+      </span>
+    );
+  }
 
   return (
     <span ref={ref} className={`inline-flex items-baseline ${className}`}>

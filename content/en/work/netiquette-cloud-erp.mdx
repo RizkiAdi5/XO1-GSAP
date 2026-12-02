@@ -1,5 +1,4 @@
 import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
-import TodoNote from "@/components/ui/TodoNote";
 
 export const metadata = {
   title: "Netiquette Cloud ERP",
@@ -92,9 +91,10 @@ Led Marketing & Sales, Technical Support and IT; supported sales presentations o
 
 ## Key decisions
 
+- **One shared component library before rebuilding screens:** with 70+ screens to modernize, standardizing layouts, forms and interactions first kept every module consistent.
 - **Human validation before posting:** the AI extracts the invoice data, but nothing reaches the books until a user has checked it, keeping the speed of automation without risking wrong entries.
-
-<TodoNote>TODO(rizki): 2–3 decisions in your own words, e.g. why a shared component library, how you approached modernizing legacy screens without breaking accounting logic.</TodoNote>
+- **One transaction, recorded once:** the POS writes to Inventory and Accounting in real time, so stock and books never need to be reconciled by hand.
+- **Document what support will face:** while onboarding Singapore clients to InvoiceNow, I documented recurring issues and fixes for the support team.
 
 ## Results
 
