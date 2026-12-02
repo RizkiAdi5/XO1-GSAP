@@ -5,13 +5,13 @@ export const SITE_NAME = "Rizki Adi Prasetyo";
 
 type Locale = "en" | "id";
 
+// 1200x630 (standard OG size), cropped+padded from public/images/NETA.jpeg.
+const OG_IMAGE = { url: "/images/og-image.jpg", width: 1200, height: 630 };
+
 /**
  * Shared metadata shape for every page: canonical + en/id hreflang
  * alternates, Open Graph and Twitter card. `path` is locale-less
  * (e.g. "/work/ams-assistant", "" for home).
- *
- * TODO(rizki): no Open Graph image yet — add one (1200x630) and pass it
- * here as `openGraph.images` once it exists. Not faking a placeholder.
  */
 export function buildMetadata({
   locale,
@@ -43,11 +43,13 @@ export function buildMetadata({
       siteName: SITE_NAME,
       locale: locale === "id" ? "id_ID" : "en_US",
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [OG_IMAGE.url],
     },
   };
 }
