@@ -1,3 +1,6 @@
+import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
+import TodoNote from "@/components/ui/TodoNote";
+
 export const metadata = {
   title: "Dikita Laundry",
   role: "Full-Stack Developer",
@@ -13,20 +16,75 @@ export const metadata = {
     "Rekap manual owner tergantikan",
     "Halaman 1 Google untuk \"laundry singkawang\"",
   ],
+  atGlance: [
+    { value: "1.000+", label: "order diproses" },
+    { value: "0", label: "pertanyaan status manual ke staf" },
+    { value: "Halaman 1", label: "Google untuk \"laundry singkawang\"" },
+    { value: "Solo", label: "dari desain sampai deployment" },
+  ],
+  toc: ["Masalahnya", "Konteks", "Yang dibangun", "Cara kerja", "Keputusan penting", "Hasil", "Peran saya"],
 };
 
 ## Masalahnya
 
 Staf menjawab pertanyaan status pesanan secara manual, dan owner menyusun ulang pembukuan secara manual setiap bulan.
 
+## Konteks
+
+Bisnis laundry di Singkawang, Kalimantan Barat, menjalankan operasional harian dengan satu owner dan beberapa kasir.
+
 ## Yang dibangun
 
-Business web app end-to-end dengan website publik dan halaman tracking pesanan self-service (Cek Resi), notifikasi WhatsApp otomatis, dashboard admin dengan laporan keuangan harian sampai tahunan (tren revenue vs. expense), panel promo yang publish langsung ke website live, dan chatbot AI 24/7.
+### 1. Website publik bisnis
+
+Menampilkan brand, katalog layanan, harga yang transparan, FAQ, dan kanal kontak dalam satu alur responsif, dengan order langsung lewat WhatsApp, halaman tracking pesanan self-service (Cek Resi) supaya customer bisa cek status tanpa menghubungi staf, dan asisten AI (DeepSeek) yang menjawab pertanyaan umum soal layanan, harga, dan lokasi 24/7.
+
+### 2. Dashboard manajemen internal
+
+Mencakup pesanan, tracking, customer, karyawan, layanan, outlet, pengeluaran, dan reporting. Halaman overview merangkum revenue harian dan bulanan, pengeluaran, net profit, dan pembayaran outstanding dalam satu tampilan, dengan filter harian sampai tahunan dan tren revenue vs. expense. Akses dikontrol dengan autentikasi JWT custom dan role-based access control dengan izin per menu (owner dan kasir).
+
+## Cara kerja
+
+<FlowDiagram
+  steps={[
+    "Customer order (walk-in atau WhatsApp)",
+    "Kasir mencatat pesanan di dashboard",
+    "Status diperbarui",
+  ]}
+  split={{
+    afterIndex: 2,
+    branches: ["Notifikasi WhatsApp otomatis", "Customer cek halaman Cek Resi"],
+    rejoinLabel: "Pesanan selesai dan tercatat di laporan revenue",
+  }}
+  caption="Status berubah sekali, di satu tempat; customer tahu lewat dua cara."
+  ariaLabel="Alur pesanan: customer order walk-in atau lewat WhatsApp, kasir mencatat pesanan di dashboard, status diperbarui, memicu notifikasi WhatsApp otomatis dan customer bisa cek halaman Cek Resi, lalu pesanan selesai dan tercatat di laporan revenue."
+/>
+
+<FlowDiagram
+  steps={[
+    "Dashboard admin (layanan, harga, promo)",
+    "Database bersama",
+    "Harga dan promo di website publik",
+  ]}
+  caption="Harga dan promo tidak hard-code: diskon yang dipublish dari dashboard langsung muncul di website live."
+  ariaLabel="Satu sumber data: dashboard admin mengelola layanan, harga, dan promo, yang ditulis ke database bersama, yang dibaca website publik untuk harga dan promonya."
+/>
+
+## Keputusan penting
+
+- **Satu sumber data** untuk dashboard dan website publik, jadi harga dan promo tidak pernah berbeda.
+- **Self-service tracking + notifikasi WhatsApp** untuk menghilangkan pertanyaan status manual sepenuhnya.
+- **Role-based access per menu**, jadi kasir hanya lihat yang mereka butuhkan.
+- **SEO sejak awal**, yang membawa website ke halaman 1 Google untuk "laundry singkawang".
+
+## Hasil
+
+1.000+ order diproses dalam pemakaian harian · pertanyaan status manual hilang · rekap bulanan manual owner tergantikan laporan live · halaman 1 Google untuk "laundry singkawang".
+
+Screenshot: hanya website publik (home, harga, Cek Resi). Dashboard admin tidak ditampilkan — berisi data customer asli.
+
+<TodoNote>TODO(rizki): tambahkan screenshot ke public/work/dikita/.</TodoNote>
 
 ## Peran saya
 
 Seorang diri, dari desain sampai deployment.
-
-## Hasil
-
-1.000+ order diproses dalam pemakaian harian · pertanyaan status manual hilang · rekap manual owner tergantikan · halaman 1 Google untuk "laundry singkawang"

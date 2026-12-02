@@ -1,3 +1,6 @@
+import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
+import TodoNote from "@/components/ui/TodoNote";
+
 export const metadata = {
   title: "Dikita Laundry",
   role: "Full-Stack Developer",
@@ -13,20 +16,75 @@ export const metadata = {
     "Owner's manual recap replaced",
     "Google page 1 for \"laundry singkawang\"",
   ],
+  atGlance: [
+    { value: "1,000+", label: "orders processed" },
+    { value: "0", label: "manual status inquiries to staff" },
+    { value: "Page 1", label: "on Google for \"laundry singkawang\"" },
+    { value: "Solo", label: "design to deployment" },
+  ],
+  toc: ["The problem", "Context", "What I built", "How it works", "Key decisions", "Results", "My role"],
 };
 
 ## The problem
 
 Staff answered order-status questions by hand, and the owner rebuilt the books manually every month.
 
+## Context
+
+A laundry business in Singkawang, West Kalimantan, running daily operations with an owner and cashiers.
+
 ## What I built
 
-An end-to-end business web app with a public site and a self-service order tracking page (Cek Resi), automated WhatsApp notifications, an admin dashboard with daily-to-yearly financial reports (revenue vs. expense trends), a promo panel that publishes straight to the live site, and a 24/7 AI chatbot.
+### 1. Public business site
+
+Presents the brand, service catalog, transparent pricing, FAQ and contact channels in one responsive flow, with direct WhatsApp ordering, a self-service order tracking page (Cek Resi) so customers can check status without messaging staff, and an embedded AI assistant (DeepSeek) that answers common questions about services, pricing and location 24/7.
+
+### 2. Internal management dashboard
+
+Covers orders, tracking, customers, employees, services, outlets, expenses and reporting. An overview page consolidates daily and monthly revenue, expenses, net profit and outstanding payments in one snapshot, with daily-to-yearly filters and revenue vs. expense trends. Access is controlled with custom JWT authentication and role-based access control with per-menu permissions (owner and cashier).
+
+## How it works
+
+<FlowDiagram
+  steps={[
+    "Customer orders (walk-in or WhatsApp)",
+    "Cashier records the order in the dashboard",
+    "Status updates",
+  ]}
+  split={{
+    afterIndex: 2,
+    branches: ["Automated WhatsApp notification", "Customer checks Cek Resi page"],
+    rejoinLabel: "Order completed and recorded in revenue reports",
+  }}
+  caption="Status changes once, in one place; the customer finds out two ways."
+  ariaLabel="Order lifecycle: customer orders walk-in or via WhatsApp, cashier records the order in the dashboard, status updates, which triggers an automated WhatsApp notification and lets the customer check the Cek Resi page, then the order is completed and recorded in revenue reports."
+/>
+
+<FlowDiagram
+  steps={[
+    "Admin dashboard (services, prices, promos)",
+    "Shared database",
+    "Public website pricing and promotions",
+  ]}
+  caption="Pricing and promotions are not hard-coded: a discount published from the dashboard appears on the live site immediately."
+  ariaLabel="Single source of truth: the admin dashboard manages services, prices and promos, which write to a shared database, which the public website reads for its pricing and promotions."
+/>
+
+## Key decisions
+
+- **Single data source** for the dashboard and the public site, so prices and promos never drift apart.
+- **Self-service tracking + WhatsApp notifications** to remove the manual status questions entirely.
+- **Role-based access per menu**, so cashiers see only what they need.
+- **SEO from day one**, which brought the site to Google page 1 for "laundry singkawang".
+
+## Results
+
+1,000+ orders processed in daily use · manual status inquiries eliminated · owner's manual monthly recap replaced by live reports · Google page 1 for "laundry singkawang".
+
+Screenshots: public site only (home, pricing, Cek Resi). The admin dashboard is not shown — it holds real customer data.
+
+<TodoNote>TODO(rizki): add screenshots to public/work/dikita/.</TodoNote>
 
 ## My role
 
 Solo, from design to deployment.
-
-## Results
-
-1,000+ orders processed in daily use · manual status inquiries eliminated · owner's manual recap replaced · Google page 1 for "laundry singkawang"
