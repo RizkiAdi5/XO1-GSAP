@@ -14,12 +14,12 @@ const WHATSAPP = "https://wa.me/6289670468240";
 
 const SEO = {
   en: {
-    title: "Contact — Rizki Adi Prasetyo",
+    title: "Contact — Rizki Adi",
     description:
       "Book a call or send a message about your ERP, accounting or AI assistant project. Based in Jakarta, GMT+7.",
   },
   id: {
-    title: "Kontak — Rizki Adi Prasetyo",
+    title: "Kontak — Rizki Adi",
     description:
       "Jadwalkan call atau kirim pesan soal project ERP, akuntansi, atau asisten AI kamu. Berbasis di Jakarta, GMT+7.",
   },
