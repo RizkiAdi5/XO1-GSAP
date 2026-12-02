@@ -81,8 +81,19 @@ export default function Marquee({ items, speed = 60, className = "" }: MarqueePr
         onMouseEnter={() => tweenRef.current?.pause()}
         onMouseLeave={() => tweenRef.current?.play()}
       >
-        {[...items, ...items].map((item, i) => (
-          <span key={i} className="mx-6 whitespace-nowrap text-ink motion-reduce:mb-2">
+        {items.map((item, i) => (
+          <span key={`a${i}`} className="mx-6 whitespace-nowrap text-ink motion-reduce:mb-2">
+            {item}
+          </span>
+        ))}
+        {/* Second copy exists only so the loop has no visible seam — hidden
+            from screen readers and text extraction, or the list reads twice. */}
+        {items.map((item, i) => (
+          <span
+            key={`b${i}`}
+            aria-hidden="true"
+            className="mx-6 whitespace-nowrap text-ink motion-reduce:mb-2"
+          >
             {item}
           </span>
         ))}

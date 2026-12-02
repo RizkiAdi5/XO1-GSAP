@@ -21,7 +21,7 @@ const SEO = {
   id: {
     title: "Kontak — Rizki Adi",
     description:
-      "Jadwalkan call atau kirim pesan soal project ERP, akuntansi, atau asisten AI kamu. Berbasis di Jakarta, GMT+7.",
+      "Jadwalkan panggilan atau kirim pesan soal proyek ERP, akuntansi, atau asisten AI kamu. Berbasis di Jakarta, GMT+7.",
   },
 } as const;
 

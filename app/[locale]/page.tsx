@@ -250,19 +250,27 @@ function WhatIDo() {
 function ContactCta({ locale }: { locale: string }) {
   const t = useTranslations();
   const words = t.raw("home.contactWords") as string[];
+  // Only one word is ever visible at a time, so the underlying sentence
+  // (view-source, copy/paste, a text-extracting crawler) needs its own
+  // punctuation: "build, ship, launch, grow." instead of a run-on.
+  const wordSeparators = words.map((_, i) => (i === words.length - 1 ? "." : ", "));
 
   return (
     <section className="flex flex-col items-center px-4 py-24 text-center md:px-12 md:py-32 lg:px-24 xl:px-40 2xl:px-56">
       {/* leading-[1.2] leaves room for descenders: WordRotator clips at 1lh.
           Size scales with the viewport (7vw) so each of the 2 lines stays one line on phones. */}
       <h2 className="text-[clamp(1.75rem,7vw,3.75rem)] leading-[1.2] text-ink">
-        {t("home.contactCta")}
+        {t("home.contactCta")}{" "}
         {/* Own line, always: inline, the line count changed as the rotating
             word changed width (short word fit on one line, long one wrapped). */}
         <span className="block whitespace-nowrap">
           {t("home.contactLets")}{" "}
           {/* PRD accent font: Instrument Serif italic for one emphasized word. */}
-          <WordRotator words={words} className="font-serif font-normal italic text-accent" />.
+          <WordRotator
+            words={words}
+            wordSeparators={wordSeparators}
+            className="font-serif font-normal italic text-accent"
+          />
         </span>
       </h2>
       <Link

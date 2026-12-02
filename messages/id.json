@@ -31,7 +31,7 @@
       { "value": "70+", "label": "Layar ERP dibangun ulang untuk tim finance" },
       { "value": "80%", "label": "Lebih cepat bayar di kasir" },
       { "value": "70%", "label": "Lebih sedikit data invoice diketik manual" },
-      { "value": "1.000+", "label": "Order berjalan lewat sistem buatan saya" }
+      { "value": "1.000+", "label": "Pesanan berjalan lewat sistem buatan saya" }
     ],
     "whatIDo": {
       "title": "Yang saya kerjakan",
@@ -42,9 +42,9 @@
         { "title": "Kepemimpinan tim & proyek", "desc": "Memimpin delivery lintas negara dan tim kecil." }
       ]
     },
-    "contactWords": ["bangun", "kirim", "luncurkan", "kembangkan"],
+    "contactWords": ["bangun", "rilis", "luncurkan", "kembangkan"],
     "contactLets": "Ayo",
-    "contactCta": "Punya ide project?"
+    "contactCta": "Punya ide proyek?"
   },
   "work": {
     "title": "Karya",
@@ -149,7 +149,7 @@
     },
     "call": {
       "badge": "Disarankan",
-      "title": "Jadwalkan call",
+      "title": "Jadwalkan panggilan",
       "intro": "Ceritakan apa yang sedang kamu bangun. Pilih waktu, link Google Meet langsung masuk ke email kamu.",
       "duration": "30 menit"
     },
@@ -173,11 +173,11 @@
   },
   "nav": { "home": "Beranda", "work": "Karya", "about": "Tentang", "contact": "Kontak" },
   "header": { "letsTalk": "Hubungi saya" },
-  "menu": { "open": "Menu", "close": "Tutup", "startProject": "Mulai project" },
+  "menu": { "open": "Menu", "close": "Tutup", "startProject": "Mulai proyek" },
   "caseStudy": { "next": "Case study selanjutnya" },
   "footer": {
-    "ctaPrefix": "Yuk, bangun sesuatu yang",
-    "ctaWords": ["bareng", "hebat", "nyata", "berkelanjutan"],
+    "ctaPrefix": "Yuk, bangun sesuatu",
+    "ctaWords": ["bersama", "hebat", "nyata", "berkelanjutan"],
     "tagline": "Software Developer & AI Implementor yang membangun sistem ERP, akuntansi, dan AI untuk bisnis nyata.",
     "navigate": "Jelajahi",
     "location": "Jakarta, Indonesia · GMT+7",
