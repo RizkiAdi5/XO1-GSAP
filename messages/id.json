@@ -1,10 +1,11 @@
 {
   "home": {
-    "badge": "Menerima project baru",
-    "headline": "Website &\nSistem",
-    "subhead": "Saya merancang dan membangun website serta software bisnis, dari ERP sampai POS. Dibuat sesuai cara bisnis Anda berjalan.",
-    "seeWork": "Lihat karya",
+    "badge": "Terbuka untuk proyek baru",
+    "headline": "Software Developer\n& AI Implementor",
+    "subhead": "Saya membangun sistem ERP, akuntansi, dan bisnis, serta asisten AI yang menjawab pertanyaan dari data bisnis Anda sendiri.",
+    "seeWork": "Lihat karya saya",
     "startProject": "Mulai proyek",
+    "downloadCv": "Unduh CV",
     "marquee": [
       "ERP",
       "Akuntansi",
@@ -35,7 +36,7 @@
     "whatIDo": {
       "title": "Yang saya kerjakan",
       "items": [
-        { "title": "Frontend engineering", "desc": "Antarmuka cepat dan aksesibel, dibangun dengan detail dan motion." },
+        { "title": "Software Developer & AI Implementor", "desc": "Antarmuka cepat dan aksesibel, dibangun dengan detail dan motion." },
         { "title": "ERP & integrasi sistem", "desc": "Menghubungkan sistem bisnis biar data mengalir tanpa hambatan." },
         { "title": "Sistem bisnis untuk UMKM", "desc": "Alat praktis yang sesuai cara UMKM beneran berjalan." },
         { "title": "Kepemimpinan tim & proyek", "desc": "Memimpin delivery lintas negara dan tim kecil." }
@@ -60,6 +61,7 @@
       "title": "Software yang pas dengan cara bisnis kamu <em>berjalan</em>",
       "text": "Saya petakan cara kerja tim kamu hari ini, lalu bangun sistem yang menjalankannya. Produksi, penjualan, pengadaan, dan keuangan adalah area yang paling saya kuasai."
     },
+    "downloadCv": "Unduh CV",
     "numbers": { "eyebrow": "Rekam jejak", "title": "Angka dari project <em>nyata</em>" },
     "approachEyebrow": "Cara saya bekerja",
     "approachTitle": "Empat langkah dari call pertama sampai <em>rilis</em>",
@@ -72,22 +74,23 @@
     "profile": {
       "eyebrow": "Di balik karya",
       "name": "Rizki Adi",
-      "role": "Software Developer, berbasis di Jakarta",
+      "role": "Software Developer & AI Implementor, berbasis di Jakarta",
       "photoAlt": "Rizki Adi, potret hitam putih dari belakang",
       "text": [
-        "Saya membantu brand membangun dan mengembangkan bisnisnya lewat software yang pas dengan cara mereka bekerja.",
-        "Saya Software Developer sekaligus Indonesia Market Lead di Netiquette Asia, mengerjakan cloud ERP yang dipakai tim di beberapa negara. Sehari-hari itu berarti memodernisasi layar ERP, otomasi invoice, dan bekerja dengan klien lintas zona waktu.",
-        "Di luar itu, saya pernah memimpin tim 4 orang membangun sistem keuangan dan inventaris untuk pabrik baja, serta membangun sistem pesanan dan dashboard untuk bisnis laundry, kafe, dan restoran."
+        "Rizki Adi Prasetyo adalah Software Developer & AI Implementor di Netiquette Asia, cloud ERP dan software akuntansi yang digunakan di 4 negara Asia Tenggara, tempat ia juga pernah memimpin pasar Indonesia (Apr–Nov 2026).",
+        "Ia sedang membangun, seorang diri, asisten AI di dalam aplikasi yang menjawab pertanyaan sehari-hari dari data akuntansi perusahaan, serta telah merilis modul POS (transaksi 80% lebih cepat) dan OCR invoice (input manual berkurang 70%).",
+        "Di luar pekerjaan utamanya, ia membangun sistem bisnis untuk UKM, dari platform order laundry hingga operasional kafe."
       ]
     },
     "industriesTitle": "Industri yang pernah saya tangani",
     "industries": ["Manufaktur", "Laundry & jasa", "Makanan & minuman", "Pendidikan", "Cloud ERP & akuntansi"],
     "skillsTitle": "Skill",
     "skills": [
+      { "group": "AI & LLM", "items": ["Integrasi LLM API (DeepSeek)", "Desain tool asisten AI", "Guardrail data", "OCR", "Chatbot", "Claude Code"] },
       { "group": "Frontend", "items": ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "GSAP"] },
       { "group": "Backend & API", "items": ["Go", "PHP (Laravel)", "ColdFusion", "REST API", "JWT", "Git & GitHub", "Docker"] },
       { "group": "Database", "items": ["PostgreSQL", "MySQL", "SQL"] },
-      { "group": "ERP & domain", "items": ["Epicor ERP", "OCR", "Peppol / e-invoicing", "Sistem POS", "Odoo"] },
+      { "group": "ERP & domain", "items": ["Epicor ERP", "OCR", "Peppol / e-invoicing", "Sistem POS"] },
       { "group": "Optimasi bisnis", "items": ["Analisis proses bisnis", "Desain alur kerja", "Otomasi proses", "Laporan & dashboard", "Manajemen data"] },
       { "group": "Leadership", "items": ["Team lead", "Project management", "Market lead", "Trello", "Notion", "Miro"] }
     ],
@@ -95,7 +98,20 @@
     "languages": [
       { "lang": "Inggris", "level": "Profesional" },
       { "lang": "Indonesia", "level": "Native" }
-    ]
+    ],
+    "experienceTitle": "Pengalaman",
+    "experience": [
+      { "company": "Netiquette Asia", "role": "Software Developer & AI Implementor", "period": "Agu 2025 – Sekarang", "meta": "Remote, jam kerja fleksibel" },
+      { "company": "Netiquette Asia", "role": "Indonesia Market Lead (bersamaan dengan peran developer)", "period": "Apr 2026 – Nov 2026" },
+      { "company": "Dikita Laundry", "role": "Full-Stack Developer", "period": "Sep 2026" },
+      { "company": "PT Duta Nusantara Teknik", "role": "Team Lead, Sistem Keuangan", "period": "Feb 2025 – Mei 2025" },
+      { "company": "Fakultas Ilmu Komputer President University", "role": "Full-Stack Developer, Vice Head R&T", "period": "Agu 2024 – Sep 2025" }
+    ],
+    "educationTitle": "Pendidikan",
+    "education": [
+      { "school": "President University", "degree": "S1 Sistem Informasi (konsentrasi ERP), IPK 3,95/4,00", "period": "Sep 2023 – Des 2026 (perkiraan)" }
+    ],
+    "educationNote": "Jababeka Future Leader Scholarship (75% biaya kuliah)"
   },
   "contact": {
     "title": "Kontak",
@@ -158,11 +174,11 @@
   "nav": { "home": "Beranda", "work": "Karya", "about": "Tentang", "contact": "Kontak" },
   "header": { "letsTalk": "Hubungi saya" },
   "menu": { "open": "Menu", "close": "Tutup", "startProject": "Mulai project" },
-  "caseStudy": { "next": "Case study selanjutnya" },
+  "caseStudy": { "next": "Case study selanjutnya", "problem": "Masalahnya", "whatIBuilt": "Yang dibangun", "myRole": "Peran saya", "results": "Hasil", "howItWorks": "Cara kerja", "status": "Status" },
   "footer": {
     "ctaPrefix": "Yuk, bangun sesuatu yang",
     "ctaWords": ["bareng", "hebat", "nyata", "berkelanjutan"],
-    "tagline": "Frontend engineer yang paham cara bisnis berjalan — sistem ERP, akuntansi, dan bisnis, dibangun dengan detail.",
+    "tagline": "Software Developer & AI Implementor yang membangun sistem ERP, akuntansi, dan AI untuk bisnis nyata.",
     "navigate": "Jelajahi",
     "location": "Jakarta, Indonesia · GMT+7",
     "copyright": "© {year} Rizki Adi. Hak cipta dilindungi."

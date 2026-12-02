@@ -1,10 +1,11 @@
 {
   "home": {
     "badge": "Available for new projects",
-    "headline": "Websites &\nSystems",
-    "subhead": "I design and build websites and business software, from ERP to POS. Built around how your business actually runs.",
+    "headline": "Software Developer\n& AI Implementor",
+    "subhead": "I build ERP, accounting and business systems, and AI assistants that answer questions from your own business data.",
     "seeWork": "See my work",
     "startProject": "Start a project",
+    "downloadCv": "Download CV",
     "marquee": [
       "ERP",
       "Accounting",
@@ -35,7 +36,7 @@
     "whatIDo": {
       "title": "What I do",
       "items": [
-        { "title": "Frontend engineering", "desc": "Fast, accessible interfaces built with craft and motion." },
+        { "title": "Software Developer & AI Implementor", "desc": "Fast, accessible interfaces built with craft and motion." },
         { "title": "ERP & system integration", "desc": "Connecting business systems so data moves without friction." },
         { "title": "Business systems for SMEs", "desc": "Practical tools that fit how small businesses actually run." },
         { "title": "Team & project leadership", "desc": "Leading delivery across markets and small teams." }
@@ -60,6 +61,7 @@
       "title": "Software that fits how your business <em>runs</em>",
       "text": "I map how your team works today, then build the system that runs it. Production, sales, procurement and finance are the areas I know best."
     },
+    "downloadCv": "Download CV",
     "numbers": { "eyebrow": "Track record", "title": "Numbers from real <em>projects</em>" },
     "approachEyebrow": "How I work",
     "approachTitle": "Four steps from first call to <em>launch</em>",
@@ -72,12 +74,12 @@
     "profile": {
       "eyebrow": "Behind the work",
       "name": "Rizki Adi",
-      "role": "Software Developer, based in Jakarta",
+      "role": "Software Developer & AI Implementor, based in Jakarta",
       "photoAlt": "Rizki Adi, black and white portrait from behind",
       "text": [
-        "I help brands build and grow their business with software that fits how they work.",
-        "I'm a Software Developer and the Indonesia Market Lead at Netiquette Asia, where I work on a cloud ERP used by teams in several countries. Day to day that means modernizing ERP screens, invoice automation and working with clients across time zones.",
-        "Outside that, I've led a 4-person team on a finance and inventory system for a steel manufacturer, and built order and dashboard systems for laundry, café and restaurant businesses."
+        "Rizki Adi Prasetyo is a Software Developer & AI Implementor at Netiquette Asia, a cloud ERP and accounting SaaS used in 4 Southeast Asian markets, where he also led the Indonesia market (Apr–Nov 2026).",
+        "He is building, solo, an in-app AI assistant that answers plain-language questions from a company's own accounting data, and has shipped a POS module (80% faster transactions) and OCR invoice capture (70% less manual entry).",
+        "Outside his main role, he builds business systems for SMEs, from a laundry order platform to café operations."
       ]
     },
     "industriesTitle": "Industries I've worked with",
@@ -90,10 +92,11 @@
     ],
     "skillsTitle": "Skills",
     "skills": [
+      { "group": "AI & LLM", "items": ["LLM API integration (DeepSeek)", "AI assistant tool design", "Data guardrails", "OCR", "Chatbots", "Claude Code"] },
       { "group": "Frontend", "items": ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "GSAP"] },
       { "group": "Backend & API", "items": ["Go", "PHP (Laravel)", "ColdFusion", "REST API", "JWT", "Git & GitHub", "Docker"] },
       { "group": "Database", "items": ["PostgreSQL", "MySQL", "SQL"] },
-      { "group": "ERP & domain", "items": ["Epicor ERP", "OCR", "Peppol / e-invoicing", "POS systems", "Odoo"] },
+      { "group": "ERP & domain", "items": ["Epicor ERP", "OCR", "Peppol / e-invoicing", "POS systems"] },
       { "group": "Business optimization", "items": ["Business process analysis", "Workflow design", "Process automation", "Reporting & dashboards", "Data management"] },
       { "group": "Leadership", "items": ["Team lead", "Project management", "Market lead", "Trello", "Notion", "Miro"] }
     ],
@@ -101,7 +104,20 @@
     "languages": [
       { "lang": "English", "level": "Professional" },
       { "lang": "Indonesian", "level": "Native" }
-    ]
+    ],
+    "experienceTitle": "Experience",
+    "experience": [
+      { "company": "Netiquette Asia", "role": "Software Developer & AI Implementor", "period": "Aug 2025 – Present", "meta": "Remote, Flexible Hours" },
+      { "company": "Netiquette Asia", "role": "Indonesia Market Lead (alongside developer role)", "period": "Apr 2026 – Nov 2026" },
+      { "company": "Dikita Laundry", "role": "Full-Stack Developer", "period": "Sep 2026" },
+      { "company": "PT Duta Nusantara Teknik", "role": "Team Lead, Finance System", "period": "Feb 2025 – May 2025" },
+      { "company": "President University Faculty of Computer Science", "role": "Full-Stack Developer, Vice Head R&T", "period": "Aug 2024 – Sep 2025" }
+    ],
+    "educationTitle": "Education",
+    "education": [
+      { "school": "President University", "degree": "Bachelor's in Information Systems (ERP), GPA 3.95/4.00", "period": "Sep 2023 – Dec 2026 (Expected)" }
+    ],
+    "educationNote": "Jababeka Future Leader Scholarship (75% tuition)"
   },
   "contact": {
     "title": "Contact",
@@ -164,11 +180,11 @@
   "nav": { "home": "Home", "work": "Work", "about": "About", "contact": "Contact" },
   "header": { "letsTalk": "Let's talk" },
   "menu": { "open": "Menu", "close": "Close", "startProject": "Start a project" },
-  "caseStudy": { "next": "Next case study" },
+  "caseStudy": { "next": "Next case study", "problem": "The problem", "whatIBuilt": "What I built", "myRole": "My role", "results": "Results", "howItWorks": "How it works", "status": "Status" },
   "footer": {
     "ctaPrefix": "Let's build something",
     "ctaWords": ["together", "great", "real", "lasting"],
-    "tagline": "Frontend engineer who understands how businesses run — ERP, accounting and business systems, built with craft.",
+    "tagline": "Software Developer & AI Implementor building ERP, accounting and AI systems for real businesses.",
     "navigate": "Navigate",
     "location": "Jakarta, Indonesia · GMT+7",
     "copyright": "© {year} Rizki Adi. All rights reserved."
