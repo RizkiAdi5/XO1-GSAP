@@ -9,12 +9,12 @@ import { buildMetadata } from "@/lib/seo";
 
 const SEO = {
   en: {
-    title: "Work — Rizki Adi Prasetyo",
+    title: "Work — Rizki Adi",
     description:
       "Case studies in ERP, accounting, POS and AI assistants: Netiquette Cloud ERP, Dikita Laundry, an AI assistant for accounting data, and more.",
   },
   id: {
-    title: "Karya — Rizki Adi Prasetyo",
+    title: "Karya — Rizki Adi",
     description:
       "Studi kasus ERP, akuntansi, POS, dan asisten AI: Netiquette Cloud ERP, Dikita Laundry, asisten AI untuk data akuntansi, dan lainnya.",
   },

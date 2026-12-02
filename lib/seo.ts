@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://rizkiadi.space";
-export const SITE_NAME = "Rizki Adi Prasetyo";
+export const SITE_NAME = "Rizki Adi";
 
 type Locale = "en" | "id";
 

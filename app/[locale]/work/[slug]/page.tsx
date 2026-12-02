@@ -29,7 +29,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: `/work/${slug}`,
-    title: `${mod.metadata.title} — Rizki Adi Prasetyo`,
+    title: `${mod.metadata.title} — Rizki Adi`,
     description: mod.metadata.summary,
   });
 }
