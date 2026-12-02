@@ -6,7 +6,7 @@ export const metadata = {
   role: "Software Developer & Indonesia Market Lead · Netiquette Asia",
   tags: ["CLOUD ERP", "AKUNTANSI"],
   period: "Agu 2025 – Sekarang",
-  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol (IMDA InvoiceNow)"],
+  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol (IMDA InvoiceNow)", "DeepSeek AI"],
   summary:
     "Cloud ERP dan software akuntansi SaaS multi-tenant (AMS) yang dipakai di 4 negara Asia Tenggara.",
   results: [
@@ -39,7 +39,7 @@ Modul Point of Sale dengan sinkronisasi real-time ke Inventory dan Accounting. H
 
 ### 3. Pipeline OCR invoice
 
-Mengekstrak data invoice ke sistem akuntansi. Hasil: input data manual berkurang 70%. Juga merilis perbandingan invoice dan chatbot website.
+Menggunakan DeepSeek AI untuk mengekstrak data invoice ke form akuntansi, lalu user mengecek dan memvalidasinya sebelum diposting. Hasil: input manual berkurang 70%. Juga mengerjakan invoice comparison dan chatbot website.
 
 ### 4. Core akuntansi & e-invoicing
 
@@ -69,16 +69,14 @@ Memimpin Marketing & Sales, Technical Support, dan IT; mendukung presentasi sale
 <FlowDiagram
   steps={[
     "Dokumen invoice",
-    "OCR mengekstrak data invoice",
-    "Data dipetakan ke sistem akuntansi",
-    "User mereview",
-    "Diposting",
+    "DeepSeek AI mengekstrak data invoice",
+    "Data dipetakan ke form akuntansi",
+    "User mengecek dan memvalidasi",
+    "Diposting ke sistem akuntansi",
   ]}
-  caption="OCR menghilangkan langkah input manual; user tetap mengonfirmasi sebelum posting."
-  ariaLabel="Pipeline OCR invoice: dokumen invoice, OCR mengekstrak data invoice, data dipetakan ke sistem akuntansi, user mereview, diposting."
+  caption="AI yang mengetik, manusia yang selalu mengonfirmasi sebelum data diposting."
+  ariaLabel="Pipeline OCR invoice: dokumen invoice, DeepSeek AI mengekstrak data invoice, data dipetakan ke form akuntansi, user mengecek dan memvalidasi, diposting ke sistem akuntansi."
 />
-
-<TodoNote>TODO(rizki): konfirmasi langkah review dan OCR engine/pendekatan apa yang dipakai; hapus langkah review kalau tidak ada.</TodoNote>
 
 <FlowDiagram
   steps={[
@@ -93,6 +91,8 @@ Memimpin Marketing & Sales, Technical Support, dan IT; mendukung presentasi sale
 />
 
 ## Keputusan penting
+
+- **Validasi manusia sebelum posting:** AI mengekstrak data invoice, tetapi tidak ada yang masuk ke pembukuan sebelum dicek user, sehingga tetap cepat tanpa risiko salah input.
 
 <TodoNote>TODO(rizki): 2–3 keputusan dengan kata-kata kamu sendiri, misalnya kenapa pakai shared component library, gimana pendekatan modernisasi layar lama tanpa merusak logika akuntansi.</TodoNote>
 

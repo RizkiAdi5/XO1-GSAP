@@ -6,7 +6,7 @@ export const metadata = {
   role: "Software Developer & Indonesia Market Lead · Netiquette Asia",
   tags: ["CLOUD ERP", "ACCOUNTING"],
   period: "Aug 2025 – Present",
-  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol (IMDA InvoiceNow)"],
+  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol (IMDA InvoiceNow)", "DeepSeek AI"],
   summary:
     "A multi-tenant cloud ERP and accounting SaaS (AMS) used across 4 Southeast Asian markets.",
   results: [
@@ -39,7 +39,7 @@ A Point of Sale module with real-time sync to Inventory and Accounting. Result: 
 
 ### 3. OCR invoice pipeline
 
-Extracts invoice data into the accounting system. Result: 70% less manual data entry. Also delivered invoice comparison and a website chatbot.
+Uses DeepSeek AI to extract invoice data into the accounting form, where the user reviews and validates it before posting. Result: 70% less manual data entry. Also delivered invoice comparison and a website chatbot.
 
 ### 4. Accounting core & e-invoicing
 
@@ -69,16 +69,14 @@ Led Marketing & Sales, Technical Support and IT; supported sales presentations o
 <FlowDiagram
   steps={[
     "Invoice document",
-    "OCR extracts invoice data",
-    "Data mapped into the accounting system",
-    "User reviews",
-    "Posted",
+    "DeepSeek AI extracts invoice data",
+    "Data mapped into the accounting form",
+    "User reviews and validates",
+    "Posted to the accounting system",
   ]}
-  caption="OCR removes the manual typing step; a person still confirms before posting."
-  ariaLabel="OCR invoice pipeline: invoice document, OCR extracts invoice data, data mapped into the accounting system, user reviews, posted."
+  caption="AI does the typing; a person always confirms before anything is posted."
+  ariaLabel="OCR invoice pipeline: invoice document, DeepSeek AI extracts invoice data, data mapped into the accounting form, user reviews and validates, posted to the accounting system."
 />
-
-<TodoNote>TODO(rizki): confirm the review step and which OCR engine/approach was used; remove the review step if it does not exist.</TodoNote>
 
 <FlowDiagram
   steps={[
@@ -93,6 +91,8 @@ Led Marketing & Sales, Technical Support and IT; supported sales presentations o
 />
 
 ## Key decisions
+
+- **Human validation before posting:** the AI extracts the invoice data, but nothing reaches the books until a user has checked it, keeping the speed of automation without risking wrong entries.
 
 <TodoNote>TODO(rizki): 2–3 decisions in your own words, e.g. why a shared component library, how you approached modernizing legacy screens without breaking accounting logic.</TodoNote>
 
