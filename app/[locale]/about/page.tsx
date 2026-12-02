@@ -7,6 +7,7 @@ import Odometer from "@/components/motion/Odometer";
 import RollText from "@/components/motion/RollText";
 import HeaderMotion from "@/components/ui/HeaderMotion";
 import portrait from "@/public/images/rizki-portrait.jpg";
+import { CV_URL, CV_FILENAME } from "@/lib/cv";
 
 // Layout follows upsunday.co/about: every section is a small eyebrow label,
 // one big headline (one emphasized word) and at most 2 sentences, then
@@ -24,6 +25,7 @@ export default function AboutPage() {
       <NumbersSection />
       <ApproachSection />
       <ProfileSection />
+      <ExperienceSection />
       <IndustriesSection />
       <SkillsSection />
       <LanguagesSection />
@@ -83,6 +85,14 @@ function IntroSection() {
             <RollText>{t("home.startProject")}</RollText>
             <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-bg">→</span>
           </Link>
+          <a
+            href={CV_URL}
+            download={CV_FILENAME}
+            className="flex items-center gap-4 rounded-full border border-line py-2 pl-6 pr-2 text-sm uppercase text-ink"
+          >
+            <RollText>{t("about.downloadCv")}</RollText>
+            <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-bg">↓</span>
+          </a>
         </div>
       </Reveal>
     </section>
@@ -157,6 +167,57 @@ function ProfileSection() {
               {paragraph}
             </p>
           ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function ExperienceSection() {
+  const t = useTranslations();
+  const experience = t.raw("about.experience") as {
+    company: string;
+    role: string;
+    period: string;
+    meta?: string;
+  }[];
+  const education = t.raw("about.education") as {
+    school: string;
+    degree: string;
+    period: string;
+  }[];
+
+  return (
+    <section className={`${SECTION} grid grid-cols-1 gap-12 lg:grid-cols-2`}>
+      <div>
+        <Eyebrow>{t("about.experienceTitle")}</Eyebrow>
+        <Reveal stagger className="mt-6 flex flex-col gap-6 border-t border-line">
+          {experience.map((item, i) => (
+            <div key={`${item.company}-${i}`} className="border-b border-line pb-6 pt-6">
+              <p className="text-lg text-ink">
+                {item.company} <span className="text-muted">— {item.role}</span>
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                {item.period}
+                {item.meta ? ` · ${item.meta}` : ""}
+              </p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+
+      <div>
+        <Eyebrow>{t("about.educationTitle")}</Eyebrow>
+        <Reveal stagger className="mt-6 flex flex-col gap-6 border-t border-line">
+          {education.map((item, i) => (
+            <div key={`${item.school}-${i}`} className="border-b border-line pb-6 pt-6">
+              <p className="text-lg text-ink">
+                {item.school} <span className="text-muted">— {item.degree}</span>
+              </p>
+              <p className="mt-1 text-sm text-muted">{item.period}</p>
+            </div>
+          ))}
+          <p className="text-sm text-muted">{t("about.educationNote")}</p>
         </Reveal>
       </div>
     </section>

@@ -9,6 +9,7 @@ import RollText from "@/components/motion/RollText";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { featuredWork } from "@/lib/featured-work";
 import type { CaseStudyMeta } from "@/lib/case-studies";
+import { CV_URL, CV_FILENAME } from "@/lib/cv";
 
 type WorkItem = {
   slug: string;
@@ -84,6 +85,14 @@ function Hero({ locale }: { locale: string }) {
               <RollText>{t("home.seeWork")}</RollText>
               <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">→</span>
             </Link>
+            <a
+              href={CV_URL}
+              download={CV_FILENAME}
+              className="flex items-center gap-4 rounded-full border border-white/40 py-2 pl-6 pr-2 uppercase text-white"
+            >
+              <RollText>{t("home.downloadCv")}</RollText>
+              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">↓</span>
+            </a>
             <Link
               href={`/${locale}/contact`}
               className="flex items-center gap-4 rounded-full bg-surface/80 py-2 pl-6 pr-2 uppercase text-ink"
