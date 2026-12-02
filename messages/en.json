@@ -180,7 +180,7 @@
   "nav": { "home": "Home", "work": "Work", "about": "About", "contact": "Contact" },
   "header": { "letsTalk": "Let's talk" },
   "menu": { "open": "Menu", "close": "Close", "startProject": "Start a project" },
-  "caseStudy": { "next": "Next case study", "problem": "The problem", "whatIBuilt": "What I built", "myRole": "My role", "results": "Results", "howItWorks": "How it works", "status": "Status" },
+  "caseStudy": { "next": "Next case study" },
   "footer": {
     "ctaPrefix": "Let's build something",
     "ctaWords": ["together", "great", "real", "lasting"],

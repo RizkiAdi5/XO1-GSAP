@@ -2,6 +2,7 @@
 
 import type { StaticImageData } from "next/image";
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import ProjectCard from "@/components/ui/ProjectCard";
 import type { ArchiveItem, WorkCategory } from "@/lib/archive-work";
@@ -9,7 +10,7 @@ import type { ArchiveItem, WorkCategory } from "@/lib/archive-work";
 type FeaturedItem = {
   slug: string;
   tags: string[];
-  image: StaticImageData;
+  image?: StaticImageData;
   title: string;
   role: string;
   categories: WorkCategory[];
@@ -90,7 +91,13 @@ export default function WorkList({
               >
                 <div>
                   <p className="text-ink">
-                    {item.title}
+                    {item.href ? (
+                      <Link href={`/${locale}${item.href}`} className="underline underline-offset-2 hover:text-accent">
+                        {item.title}
+                      </Link>
+                    ) : (
+                      item.title
+                    )}
                     {item.role && (
                       <span className="text-muted"> · {item.role}</span>
                     )}

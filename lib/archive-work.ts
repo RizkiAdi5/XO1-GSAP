@@ -1,7 +1,6 @@
-// Archive projects (PRD: "Arsip", no detail page). Content comes from
-// Rizki's portfolio PDF (2026). `year` and `stack` are optional: the PDF
-// doesn't state them for every project, and an empty field is better than
-// an invented one or a "TODO" shown on the live site.
+// Archive projects ("More projects" on /work). Content comes from Rizki's
+// 2026 audit prompt. `year` and `stack` are optional: not every project has
+// both, and an empty field is better than an invented one.
 
 // Filter categories on /work. An item can sit in several (e.g. a café
 // system is both a customer website and an admin dashboard).
@@ -14,64 +13,103 @@ export type ArchiveItem = {
   categories: WorkCategory[];
   sentence: string;
   stack?: string[];
+  tags?: string[];
+  /** Set only when the project has its own full case study page. */
+  href?: string;
 };
 
 export const archiveWork: Record<"en" | "id", ArchiveItem[]> = {
   en: [
     {
-      title: "Epicor ERP Implementation",
-      role: "Project lead",
-      categories: ["erp"],
+      title: "Finance System for a Manufacturing Client",
+      role: "Team Lead",
+      year: "Feb – May 2025",
+      categories: ["finance", "dashboard"],
       sentence:
-        "Procurement, Sales and Production modules configured in Epicor ERP for a client case, with redesigned workflows and documented automation gains.",
-      stack: ["Epicor ERP"],
+        "Led a 4-person team building Balance Sheet, Income Statement, Cash Flow and Retained Earnings modules in Laravel & Filament. Delivered on time with a perfect score, cutting financial reporting time by 60%.",
+      tags: ["FINANCE SYSTEM", "MANUFACTURING"],
+      href: "/work/finance-system",
     },
     {
       title: "Café Kopi Tarik System",
+      role: "Client project (subcontracted)",
+      year: "2024",
       categories: ["web", "dashboard"],
       sentence:
-        "One system for a café's ordering, inventory and sales tracking, with fewer manual errors and a live view of daily operations.",
+        "One integrated system for the café's order processing, inventory management and sales tracking, with fewer manual errors and real-time monitoring of daily operations.",
+      stack: ["PHP (native)", "HTML", "CSS"],
     },
     {
       title: "Hazel Restaurant System",
+      role: "Personal project",
+      year: "2024",
       categories: ["web", "dashboard"],
       sentence:
-        "A restaurant system linking orders, inventory and financial tracking, so the front of house and the back office share the same live data.",
+        "A restaurant system linking order processing, inventory control and financial tracking, so front of house and back office share the same data.",
+      stack: ["PHP (native)", "HTML", "CSS"],
     },
     {
-      title: "Inventory Management System",
+      title: "Epicor ERP Implementation (simulation)",
+      role: "Project Manager",
+      categories: ["erp"],
+      sentence:
+        "Led a team configuring Epicor ERP's Procurement, Sales and Production modules for a client case, designing workflow solutions and presenting the automation and efficiency gains.",
+      stack: ["Epicor ERP"],
+    },
+    {
+      title: "Basic ERP System",
+      role: "Database Management course project",
       categories: ["erp", "dashboard"],
       sentence:
-        "An ERP for inventory, sales and purchasing on a relational database designed from an ERD, made for a Database Management course.",
+        "An ERP for inventory, sales and purchasing on a relational database designed from an ERD.",
+      tags: ["SQL", "ERD"],
       stack: ["SQL", "ERD"],
     },
   ],
   id: [
     {
-      title: "Implementasi Epicor ERP",
-      role: "Project lead",
-      categories: ["erp"],
+      title: "Finance System untuk Klien Manufaktur",
+      role: "Team Lead",
+      year: "Feb – Mei 2025",
+      categories: ["finance", "dashboard"],
       sentence:
-        "Modul Procurement, Sales, dan Production di Epicor ERP dikonfigurasi untuk studi kasus klien, dengan alur kerja yang dirancang ulang dan hasil otomasi yang terdokumentasi.",
-      stack: ["Epicor ERP"],
+        "Memimpin tim 4 orang membangun modul Balance Sheet, Income Statement, Cash Flow, dan Retained Earnings di Laravel & Filament. Selesai tepat waktu dengan nilai sempurna, memangkas waktu laporan keuangan 60%.",
+      tags: ["FINANCE SYSTEM", "MANUFAKTUR"],
+      href: "/work/finance-system",
     },
     {
       title: "Sistem Café Kopi Tarik",
+      role: "Proyek klien (subkontrak)",
+      year: "2024",
       categories: ["web", "dashboard"],
       sentence:
-        "Satu sistem untuk pemesanan, stok, dan pencatatan penjualan kafe, dengan kesalahan input lebih sedikit dan operasional harian yang bisa dipantau langsung.",
+        "Satu sistem terintegrasi untuk pemesanan, manajemen stok, dan pencatatan penjualan kafe, dengan kesalahan manual lebih sedikit dan pemantauan operasional harian secara real-time.",
+      stack: ["PHP (native)", "HTML", "CSS"],
     },
     {
       title: "Sistem Hazel Restaurant",
+      role: "Proyek pribadi",
+      year: "2024",
       categories: ["web", "dashboard"],
       sentence:
-        "Sistem restoran yang menghubungkan pesanan, stok, dan pencatatan keuangan, sehingga bagian depan dan dapur memakai data yang sama secara langsung.",
+        "Sistem restoran yang menghubungkan pemesanan, kontrol stok, dan pencatatan keuangan, sehingga front of house dan back office memakai data yang sama.",
+      stack: ["PHP (native)", "HTML", "CSS"],
     },
     {
-      title: "Sistem Manajemen Inventaris",
+      title: "Implementasi Epicor ERP (simulasi)",
+      role: "Project Manager",
+      categories: ["erp"],
+      sentence:
+        "Memimpin tim mengonfigurasi modul Procurement, Sales, dan Production Epicor ERP untuk studi kasus klien, merancang solusi workflow dan mempresentasikan hasil otomasi serta efisiensinya.",
+      stack: ["Epicor ERP"],
+    },
+    {
+      title: "Sistem ERP Dasar",
+      role: "Proyek mata kuliah Database Management",
       categories: ["erp", "dashboard"],
       sentence:
-        "ERP untuk stok, penjualan, dan pembelian di atas database relasional yang dirancang dari ERD, dibuat untuk mata kuliah Database Management.",
+        "ERP untuk stok, penjualan, dan pembelian di atas database relasional yang dirancang dari ERD.",
+      tags: ["SQL", "ERD"],
       stack: ["SQL", "ERD"],
     },
   ],

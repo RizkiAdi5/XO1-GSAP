@@ -14,13 +14,13 @@ import { CV_URL, CV_FILENAME } from "@/lib/cv";
 type WorkItem = {
   slug: string;
   tags: string[];
-  image: StaticImageData;
+  image?: StaticImageData;
   title: string;
   role: string;
 };
 
 // Home shows only these two; the full list lives on /work.
-const homeWork = ["netiquette-cloud-erp", "finance-system"];
+const homeWork = ["ams-assistant", "netiquette-cloud-erp"];
 
 export default async function HomePage({
   params,

@@ -1,0 +1,65 @@
+export const metadata = {
+  title: "AMS Assistant (Beta)",
+  role: "AI Implementor, Netiquette Asia",
+  tags: ["AI ASSISTANT", "CLOUD ERP"],
+  period: "2026 – dalam pengembangan",
+  stack: ["DeepSeek API (Flash)", "ColdFusion", "SQL", "Panel chat in-app"],
+  summary:
+    "Asisten AI di dalam aplikasi, di dalam ERP akuntansi cloud multi-tenant: pertanyaan bahasa sehari-hari dijawab dari data perusahaan sendiri, dengan 22 kapabilitas read-only dan guardrail yang ketat.",
+  results: ["Dalam pengembangan (beta) — metrik dampak ditambahkan setelah rilis"],
+};
+
+## Masalahnya
+
+Customer butuh cara yang lebih cepat untuk mendapatkan insight dari data akuntansi mereka sendiri, dan tim internal butuh bantuan menyelesaikan masalah customer.
+
+## Yang dibangun
+
+Asisten AI di dalam aplikasi, di dalam ERP akuntansi cloud multi-tenant (AMS). User bertanya dengan bahasa sehari-hari dan mendapat jawaban dari data akuntansi perusahaannya sendiri, tanpa setup. Setiap jawaban terhubung ke laporan terkait.
+
+## Kapabilitas
+
+22 kapabilitas read-only: P&L, balance sheet, trial balance, cash flow, saldo bank, saldo akun, top customer dan supplier, ringkasan customer dan supplier, piutang dan utang yang overdue, breakdown penjualan, pengeluaran terbesar, tren pengeluaran bulanan, transaksi terbesar, pencarian transaksi, P&L per project, ringkasan pajak GST/SST, info perusahaan, diagnosis mismatch trial-balance, dan daftar kapabilitas.
+
+## Guardrail
+
+Read-only, tanpa create, edit, atau delete. Angka selalu berasal dari database, tidak pernah dibuat oleh model. Isolasi data per perusahaan. Mengikuti izin menu berbasis role setiap user. Hanya menjawab dalam 22 kapabilitasnya, dan mengarahkan pertanyaan opini, forecast, atau saran bisnis ke Support. Limit 30 pertanyaan/jam/user dan 200k token/hari/perusahaan. Riwayat chat 90 hari. Bahasa Inggris, Indonesia, dan Melayu.
+
+## Cara kerja
+
+<div className="mt-6 flex flex-col gap-3 md:flex-row md:items-stretch md:gap-2">
+  <div className="flex-1 rounded-card border border-line p-4">
+    <span className="text-sm text-accent">01</span>
+    <p className="mt-2 text-sm text-ink">User bertanya di panel chat</p>
+  </div>
+  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
+  <div className="flex-1 rounded-card border border-line p-4">
+    <span className="text-sm text-accent">02</span>
+    <p className="mt-2 text-sm text-ink">Asisten memilih salah satu dari 22 kapabilitasnya</p>
+  </div>
+  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
+  <div className="flex-1 rounded-card border border-line p-4">
+    <span className="text-sm text-accent">03</span>
+    <p className="mt-2 text-sm text-ink">Memeriksa company ID dan izin role user</p>
+  </div>
+  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
+  <div className="flex-1 rounded-card border border-line p-4">
+    <span className="text-sm text-accent">04</span>
+    <p className="mt-2 text-sm text-ink">Mengambil angka dari database</p>
+  </div>
+  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
+  <div className="flex-1 rounded-card border border-line p-4">
+    <span className="text-sm text-accent">05</span>
+    <p className="mt-2 text-sm text-ink">Menjawab dengan bahasa sehari-hari plus link ke laporan terkait</p>
+  </div>
+</div>
+
+*Tanpa screenshot di sini — layar AMS memuat data dan kredensial klien. Diagram di atas adalah seluruh interaksinya.*
+
+## Peran saya
+
+Seorang diri, dari ide sampai implementasi.
+
+## Status
+
+Dalam pengembangan (beta). Metrik dampak akan ditambahkan setelah rilis.

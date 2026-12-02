@@ -1,52 +1,35 @@
 export const metadata = {
   title: "Netiquette Cloud ERP",
-  role: "Software Developer (fokus frontend) + Indonesia Market Lead",
+  role: "Software Developer & Indonesia Market Lead",
   tags: ["CLOUD ERP", "AKUNTANSI"],
-  period: "Agu 2025 – Sep 2026",
-  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "OCR", "Peppol"],
+  period: "Agu 2025 – Sekarang",
+  stack: ["JavaScript", "jQuery", "HTML5", "CSS3", "ColdFusion", "SQL", "Peppol"],
   summary:
-    "70+ layar ERP lama dimodernisasi dan input invoice manual turun 70% untuk cloud ERP multi-negara.",
+    "Cloud ERP dan software akuntansi SaaS multi-tenant (AMS) yang dipakai di 4 negara Asia Tenggara.",
   results: [
-    "70+ layar ERP dimodernisasi",
-    "Checkout POS 80% lebih cepat",
-    "Input invoice manual turun 70%",
+    "80% transaksi lebih cepat (POS)",
+    "70% input data invoice manual berkurang (OCR)",
+    "70+ layar dimodernisasi",
   ],
 };
 
-{/*
-  TODO (Rizki): tulis sendiri bagian narasi case study ini — setiap klaim
-  di sini harus bisa dijelaskan kalau recruiter nanya "ceritain dong
-  prosesnya gimana" waktu interview (aturan penulisan di PRD). Jangan
-  biarkan bagian ini ditulis orang lain. Pertanyaan pemandu per section
-  di bawah.
-*/}
+## Masalahnya
 
-## Konteks dan masalah
+AMS berjalan di atas 70+ layar akuntansi dan inventaris lama dengan layout yang tidak konsisten, input invoice manual, dan belum ada modul point-of-sale — sambil onboarding klien di Singapura, Malaysia, Indonesia, dan lainnya, masing-masing dengan aturan e-invoicing sendiri.
 
-{/* Apa yang lambat/manual/bermasalah sebelum kerjaan ini? Siapa yang
-kena dampaknya — tim/negara mana? Kenapa ini penting buat bisnis? */}
+## Yang dibangun
 
-## Peran dan keputusan penting
+- Membangun ulang 70+ layar akuntansi dan inventaris lama menjadi UI responsif, didukung UI component library yang menstandarkan layout, form, dan interaksi.
+- Membangun modul Point of Sale (POS) dengan sinkronisasi real-time ke Inventory dan Accounting.
+- Membangun pipeline OCR yang mengekstrak data invoice ke sistem akuntansi, plus perbandingan invoice dan chatbot website.
+- Mendesain ulang dashboard AMS: ringkasan KPI (Cash & Bank, Revenue, Total Costs, Net Profit), Cash Flow, Profit & Loss, Expense Breakdown, dan Revenue vs. Costs.
+- Meningkatkan journal entry, rekonsiliasi, dan reporting real-time (ColdFusion/SQL), serta memelihara integrasi e-invoicing Peppol (IMDA InvoiceNow).
+- Onboarding klien Singapura ke InvoiceNow untuk kebutuhan GST IRAS, dan mendokumentasikan isu umum untuk tim support.
 
-{/* Apa yang KAMU spesifik putuskan atau dorong? Ada tradeoff yang kamu
-pilih (misal kenapa layar ColdFusion lama dimodernisasi di tempat,
-bukan ditulis ulang total)? */}
+## Peran saya
 
-## Solusi dan proses
+Sebagai Indonesia Market Lead (Apr–Nov 2026), memimpin Marketing & Sales, Technical Support, dan IT, mendukung presentasi sales, mengawasi onboarding klien, dan mengubah kebutuhan klien lokal jadi fitur produk.
 
-{/* Gimana proses modernisasinya beneran jalan — layar per layar? 
-koordinasi tim lintas negara? detail integrasi OCR/Peppol? */}
+## Hasil
 
-## Highlight teknis
-
-{/* Keputusan arsitektur, keamanan, performa yang layak diperhatikan
-recruiter. */}
-
-## Hasil dalam angka
-
-{/* Jelasin lebih detail 3 angka utama di atas — diukur gimana, periode
-berapa lama, dibanding baseline apa? */}
-
-## Pelajaran yang diambil
-
-{/* Apa yang bakal kamu lakukan beda kalau ngulang lagi? */}
+80% transaksi lebih cepat (POS) · 70% input data invoice manual berkurang (OCR) · 70+ layar dimodernisasi

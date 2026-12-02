@@ -174,7 +174,7 @@
   "nav": { "home": "Beranda", "work": "Karya", "about": "Tentang", "contact": "Kontak" },
   "header": { "letsTalk": "Hubungi saya" },
   "menu": { "open": "Menu", "close": "Tutup", "startProject": "Mulai project" },
-  "caseStudy": { "next": "Case study selanjutnya", "problem": "Masalahnya", "whatIBuilt": "Yang dibangun", "myRole": "Peran saya", "results": "Hasil", "howItWorks": "Cara kerja", "status": "Status" },
+  "caseStudy": { "next": "Case study selanjutnya" },
   "footer": {
     "ctaPrefix": "Yuk, bangun sesuatu yang",
     "ctaWords": ["bareng", "hebat", "nyata", "berkelanjutan"],

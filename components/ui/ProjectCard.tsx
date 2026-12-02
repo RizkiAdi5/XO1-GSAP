@@ -11,7 +11,7 @@ type ProjectCardProps = {
   title: string;
   role: string;
   tags: string[];
-  image: StaticImageData;
+  image?: StaticImageData;
   imageAlt: string;
 };
 
@@ -114,15 +114,23 @@ export default function ProjectCard({
       className="group relative block overflow-hidden rounded-card border border-line"
     >
       <div ref={imageRef} className="relative aspect-[4/3] w-full">
-        {/* Cards sit in a 1-col (mobile) / 2-col (md+) grid. Without `sizes`, fill
-            defaults to 100vw and large/retina screens download the 3840w variant. */}
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
-        />
+        {image ? (
+          // Cards sit in a 1-col (mobile) / 2-col (md+) grid. Without `sizes`, fill
+          // defaults to 100vw and large/retina screens download the 3840w variant.
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          // No screenshot (e.g. a product with client data on screen): a plain
+          // brand-colored block instead of a placeholder image.
+          <div className="flex h-full w-full items-center justify-center bg-ink text-surface/60">
+            <span aria-hidden="true" className="text-5xl">✦</span>
+          </div>
+        )}
       </div>
 
       <div
