@@ -1,5 +1,6 @@
 import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
 import TodoNote from "@/components/ui/TodoNote";
+import ImageGallery from "@/components/ui/ImageGallery";
 
 export const metadata = {
   title: "Dikita Laundry",
@@ -39,9 +40,10 @@ A laundry business in Singkawang, West Kalimantan, running daily operations with
 
 Presents the brand, service catalog, transparent pricing, FAQ and contact channels in one responsive flow, with direct WhatsApp ordering, a self-service order tracking page (Cek Resi) so customers can check status without messaging staff, and an embedded AI assistant (DeepSeek) that answers common questions about services, pricing and location 24/7.
 
-<img src="/work/dikita/home.jpg" alt="Dikita Laundry public homepage, with the embedded AI assistant open" className="mt-6 w-full rounded-card border border-line" />
-
-<img src="/work/dikita/pricing.jpg" alt="Dikita Laundry pricing page, listing per-kg and per-item rates by turnaround time" className="mt-4 w-full rounded-card border border-line" />
+<ImageGallery images={[
+  { src: "/work/dikita/home.jpg", alt: "Dikita Laundry public homepage, with the embedded AI assistant open" },
+  { src: "/work/dikita/pricing.jpg", alt: "Dikita Laundry pricing page, listing per-kg and per-item rates by turnaround time" },
+]} />
 
 ### 2. Internal management dashboard
 

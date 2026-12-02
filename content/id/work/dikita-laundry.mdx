@@ -1,5 +1,6 @@
 import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
 import TodoNote from "@/components/ui/TodoNote";
+import ImageGallery from "@/components/ui/ImageGallery";
 
 export const metadata = {
   title: "Dikita Laundry",
@@ -39,9 +40,10 @@ Bisnis laundry di Singkawang, Kalimantan Barat, menjalankan operasional harian d
 
 Menampilkan brand, katalog layanan, harga yang transparan, FAQ, dan kanal kontak dalam satu alur responsif, dengan order langsung lewat WhatsApp, halaman tracking pesanan self-service (Cek Resi) supaya customer bisa cek status tanpa menghubungi staf, dan asisten AI (DeepSeek) yang menjawab pertanyaan umum soal layanan, harga, dan lokasi 24/7.
 
-<img src="/work/dikita/home.jpg" alt="Halaman utama publik Dikita Laundry, dengan asisten AI yang sedang terbuka" className="mt-6 w-full rounded-card border border-line" />
-
-<img src="/work/dikita/pricing.jpg" alt="Halaman harga Dikita Laundry, berisi daftar tarif per kg dan per item berdasarkan durasi" className="mt-4 w-full rounded-card border border-line" />
+<ImageGallery images={[
+  { src: "/work/dikita/home.jpg", alt: "Halaman utama publik Dikita Laundry, dengan asisten AI yang sedang terbuka" },
+  { src: "/work/dikita/pricing.jpg", alt: "Halaman harga Dikita Laundry, berisi daftar tarif per kg dan per item berdasarkan durasi" },
+]} />
 
 ### 2. Dashboard manajemen internal
 
