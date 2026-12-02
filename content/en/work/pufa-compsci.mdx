@@ -1,6 +1,9 @@
+import { FlowDiagram } from "@/components/ui/CaseStudyDiagram";
+import TodoNote from "@/components/ui/TodoNote";
+
 export const metadata = {
   title: "Faculty of Computer Science Website",
-  role: "Full-Stack Developer & Vice Head R&T",
+  role: "Full-Stack Developer & Vice Head of Research & Technology",
   tags: ["WEBSITE", "EDUCATION"],
   period: "Aug 2024 – Sep 2025",
   liveUrl: "https://compsci.president.ac.id",
@@ -13,20 +16,52 @@ export const metadata = {
     "Data performance +65%",
     "Query time −40%",
   ],
+  atGlance: [
+    { value: "+40%", label: "user engagement" },
+    { value: "+35%", label: "system efficiency" },
+    { value: "+65%", label: "data performance" },
+    { value: "−40%", label: "query time" },
+  ],
+  toc: ["The problem", "Context", "What I built", "How it works", "Team & process", "Key decisions", "Results"],
 };
 
 ## The problem
 
 The faculty needed one central hub for research, events and information across all departments, replacing an earlier version.
 
+## Context
+
+Built under the faculty's student executive board, where I was Vice Head of Research & Technology, continuing a previous version of the site. Delivered in three months.
+
+<TodoNote>TODO(rizki): confirm "delivered in three months" and optionally add 1–2 sentences on what was wrong with the previous version.</TodoNote>
+
 ## What I built
 
-A Next.js/React site consuming Go REST APIs, with JWT authentication, role-based views and a PostgreSQL schema designed from an ERD.
+A Next.js/React front end consuming Go REST APIs, with JWT authentication and role-based views, on a PostgreSQL schema designed from an ERD.
 
-## My role
+## How it works
 
-Led the full-stack team as Vice Head of Research & Technology, splitting work across UI, API and database.
+<FlowDiagram
+  orientation="vertical"
+  steps={[
+    "Visitors & authenticated users",
+    "Next.js / React front end (responsive, role-based views)",
+    "Go REST API (JWT auth, RBAC)",
+    "PostgreSQL (schema designed from ERD, optimized queries)",
+  ]}
+  caption="Requests flow top to bottom: UI, API, then database."
+  ariaLabel="Architecture, top to bottom: visitors and authenticated users reach the Next.js/React front end with responsive, role-based views, which calls the Go REST API with JWT auth and RBAC, which queries PostgreSQL on a schema designed from an ERD with optimized queries."
+/>
+
+## Team & process
+
+I led the full-stack team, splitting work across UI, API and database, and reviewed progress to keep releases on track.
+
+## Key decisions
+
+- **Go for the API layer** with JWT and RBAC for authenticated and role-based access.
+- **Schema designed from an ERD first**, then query optimization, which drove the data performance and query-time gains.
 
 ## Results
 
-User engagement +40% · system efficiency +35% · data performance +65% · query time −40%
+User engagement +40% · system efficiency +35% · data performance +65% · query time −40%.
