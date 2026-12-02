@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -8,6 +9,29 @@ import RollText from "@/components/motion/RollText";
 import HeaderMotion from "@/components/ui/HeaderMotion";
 import portrait from "@/public/images/rizki-portrait.jpg";
 import { CV_URL, CV_FILENAME } from "@/lib/cv";
+import { buildMetadata } from "@/lib/seo";
+
+const SEO = {
+  en: {
+    title: "About — Rizki Adi Prasetyo",
+    description:
+      "Software Developer & AI Implementor at Netiquette Asia. Experience, education and skills across ERP, accounting and AI assistants.",
+  },
+  id: {
+    title: "Tentang — Rizki Adi Prasetyo",
+    description:
+      "Software Developer & AI Implementor di Netiquette Asia. Pengalaman, pendidikan, dan skill di ERP, akuntansi, dan asisten AI.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: "en" | "id" }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildMetadata({ locale, path: "/about", ...SEO[locale] });
+}
 
 // Layout follows upsunday.co/about: every section is a small eyebrow label,
 // one big headline (one emphasized word) and at most 2 sentences, then

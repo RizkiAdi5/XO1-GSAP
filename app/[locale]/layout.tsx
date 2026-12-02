@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { locales } from "@/i18n/request";
+import { SITE_URL } from "@/lib/seo";
 import Header from "@/components/ui/Header";
 import CtaReveal from "@/components/ui/CtaReveal";
 import Footer from "@/components/ui/Footer";
@@ -33,6 +35,10 @@ const sfProRounded = localFont({
 export function generateStaticParams() {
     return locales.map((locale) => ({locale}));
 }
+
+export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
+};
 
 export default async function LocaleLayout({
     children,

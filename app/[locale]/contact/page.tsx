@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import ContactForm from "@/components/ui/ContactForm";
@@ -6,9 +7,32 @@ import HeaderMotion from "@/components/ui/HeaderMotion";
 import Reveal from "@/components/motion/Reveal";
 import RollText from "@/components/motion/RollText";
 import { SOCIALS, VideoIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { buildMetadata } from "@/lib/seo";
 
 const EMAIL = "riiizkiadiii@gmail.com";
 const WHATSAPP = "https://wa.me/6289670468240";
+
+const SEO = {
+  en: {
+    title: "Contact — Rizki Adi Prasetyo",
+    description:
+      "Book a call or send a message about your ERP, accounting or AI assistant project. Based in Jakarta, GMT+7.",
+  },
+  id: {
+    title: "Kontak — Rizki Adi Prasetyo",
+    description:
+      "Jadwalkan call atau kirim pesan soal project ERP, akuntansi, atau asisten AI kamu. Berbasis di Jakarta, GMT+7.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: "en" | "id" }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildMetadata({ locale, path: "/contact", ...SEO[locale] });
+}
 
 export default function ContactPage() {
   const t = useTranslations();

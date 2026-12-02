@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { buildMetadata } from "@/lib/seo";
 import Reveal from "@/components/motion/Reveal";
 import Marquee from "@/components/motion/Marquee";
 import Odometer from "@/components/motion/Odometer";
@@ -21,6 +23,28 @@ type WorkItem = {
 
 // Home shows only these two; the full list lives on /work.
 const homeWork = ["ams-assistant", "netiquette-cloud-erp"];
+
+const SEO = {
+  en: {
+    title: "Rizki Adi Prasetyo — Software Developer & AI Implementor (ERP, Accounting)",
+    description:
+      "Software Developer & AI Implementor in Jakarta. I build ERP, accounting and business systems, and AI assistants on real business data.",
+  },
+  id: {
+    title: "Rizki Adi Prasetyo — Software Developer & AI Implementor (ERP, Akuntansi)",
+    description:
+      "Software Developer & AI Implementor di Jakarta. Saya membangun sistem ERP, akuntansi, dan bisnis, serta asisten AI di atas data bisnis nyata.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: "en" | "id" }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildMetadata({ locale, path: "", ...SEO[locale] });
+}
 
 export default async function HomePage({
   params,

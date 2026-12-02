@@ -1,9 +1,33 @@
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { featuredWork } from "@/lib/featured-work";
 import { archiveWork } from "@/lib/archive-work";
 import type { CaseStudyMeta } from "@/lib/case-studies";
 import WorkList from "@/components/ui/WorkList";
 import HeaderMotion from "@/components/ui/HeaderMotion";
+import { buildMetadata } from "@/lib/seo";
+
+const SEO = {
+  en: {
+    title: "Work — Rizki Adi Prasetyo",
+    description:
+      "Case studies in ERP, accounting, POS and AI assistants: Netiquette Cloud ERP, Dikita Laundry, an AI assistant for accounting data, and more.",
+  },
+  id: {
+    title: "Karya — Rizki Adi Prasetyo",
+    description:
+      "Studi kasus ERP, akuntansi, POS, dan asisten AI: Netiquette Cloud ERP, Dikita Laundry, asisten AI untuk data akuntansi, dan lainnya.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: "en" | "id" }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildMetadata({ locale, path: "/work", ...SEO[locale] });
+}
 
 export default async function WorkPage({
   params,

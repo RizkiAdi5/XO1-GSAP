@@ -119,7 +119,7 @@ export default function WordRotator({
         // shrank for short words (leaving a gap before the following text).
         style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}
       >
-        {words.map((word, i) => (
+        {words.flatMap((word, i) => [
           <span
             key={word}
             ref={(el) => {
@@ -133,8 +133,14 @@ export default function WordRotator({
             }}
           >
             {word}
-          </span>
-        ))}
+          </span>,
+          // Whitespace-only text node between flex items: per the flexbox
+          // spec it generates no anonymous flex item, so it's invisible to
+          // layout and measurement, but still separates words for textContent
+          // extraction (crawlers, AI summarizers) — otherwise they read back
+          // to back ("buildshiplaunchgrow").
+          " ",
+        ])}
       </span>
     </span>
   );

@@ -1,13 +1,35 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { caseStudySlugs, type CaseStudyMeta, type CaseStudySlug } from "@/lib/case-studies";
 import { locales } from "@/i18n/request";
+import { buildMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
     caseStudySlugs.map((slug) => ({ locale, slug }))
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: "en" | "id"; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!caseStudySlugs.includes(slug as CaseStudySlug)) return {};
+
+  const mod = (await import(`@/content/${locale}/work/${slug}.mdx`)) as {
+    metadata: CaseStudyMeta;
+  };
+
+  return buildMetadata({
+    locale,
+    path: `/work/${slug}`,
+    title: `${mod.metadata.title} — Rizki Adi Prasetyo`,
+    description: mod.metadata.summary,
+  });
 }
 
 export default async function CaseStudyPage({
