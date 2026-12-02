@@ -1,7 +1,19 @@
 import type { MDXComponents } from "mdx/types";
+import type { ReactNode } from "react";
+import { slugifyHeading } from "@/lib/slugify";
+
+function headingId(children: ReactNode): string | undefined {
+  return typeof children === "string" ? slugifyHeading(children) : undefined;
+}
 
 const components: MDXComponents = {
-  h2: (props) => <h2 className="mt-12 text-3xl text-ink" {...props} />,
+  // id matches the table of contents on the case study page (same
+  // slugifyHeading call on the same heading text).
+  h2: ({ children, ...props }) => (
+    <h2 id={headingId(children)} className="mt-12 scroll-mt-28 text-3xl text-ink" {...props}>
+      {children}
+    </h2>
+  ),
   h3: (props) => <h3 className="mt-8 text-2xl text-ink" {...props} />,
   p: (props) => <p className="mt-4 leading-relaxed text-ink" {...props} />,
   ul: (props) => (

@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { caseStudySlugs, type CaseStudyMeta, type CaseStudySlug } from "@/lib/case-studies";
 import { locales } from "@/i18n/request";
 import { buildMetadata } from "@/lib/seo";
+import AtGlance from "@/components/ui/AtGlance";
+import CaseStudyToc from "@/components/ui/CaseStudyToc";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -55,8 +57,8 @@ export default async function CaseStudyPage({
   const currentIndex = caseStudySlugs.indexOf(slug as CaseStudySlug);
   const nextSlug = caseStudySlugs[(currentIndex + 1) % caseStudySlugs.length];
 
-  return (
-    <article className="px-4 py-16 md:px-12 lg:px-24 xl:px-40 2xl:px-56">
+  const header = (
+    <>
       <p className="text-sm text-muted">
         {metadata.role} · {metadata.period}
         {metadata.team ? ` · ${metadata.team}` : ""}
@@ -86,17 +88,34 @@ export default async function CaseStudyPage({
         </a>
       )}
 
-      <div className="mt-8 grid grid-cols-2 gap-4 border-y border-line py-8 sm:grid-cols-4">
-        {metadata.results.map((result) => (
-          <p key={result} className="text-sm text-ink">
-            {result}
-          </p>
-        ))}
-      </div>
+      {metadata.atGlance ? (
+        <AtGlance items={metadata.atGlance} />
+      ) : (
+        <div className="mt-8 grid grid-cols-2 gap-4 border-y border-line py-8 sm:grid-cols-4">
+          {metadata.results.map((result) => (
+            <p key={result} className="text-sm text-ink">
+              {result}
+            </p>
+          ))}
+        </div>
+      )}
 
       <Content />
 
       <NextCaseStudyLink locale={locale} nextSlug={nextSlug} />
+    </>
+  );
+
+  if (!metadata.toc) {
+    return <article className="px-4 py-16 md:px-12 lg:px-24 xl:px-40 2xl:px-56">{header}</article>;
+  }
+
+  return (
+    <article className="px-4 py-16 md:px-12 lg:px-24 xl:px-40 2xl:px-56">
+      <div className="lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:items-start lg:gap-12">
+        <CaseStudyToc items={metadata.toc} />
+        <div>{header}</div>
+      </div>
     </article>
   );
 }

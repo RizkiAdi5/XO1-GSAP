@@ -1,12 +1,32 @@
+import { FlowDiagram, LayerDiagram, CapabilityGrid } from "@/components/ui/CaseStudyDiagram";
+import TodoNote from "@/components/ui/TodoNote";
+
 export const metadata = {
   title: "Neta — Netiquette AI (Beta)",
-  role: "AI Implementor, Netiquette Asia",
+  role: "AI Implementor · Netiquette Asia",
   tags: ["AI ASSISTANT", "CLOUD ERP", "ACCOUNTING"],
   period: "2026 – dalam pengembangan",
   stack: ["DeepSeek API (Flash)", "ColdFusion", "SQL", "Panel chat in-app"],
   summary:
     "Neta (sebelumnya AMS Assistant) adalah asisten AI di dalam ERP akuntansi cloud multi-tenant Netiquette: pertanyaan sehari-hari dijawab dari data perusahaan sendiri, dengan 22 kemampuan read-only dan guardrail ketat.",
   results: ["Dalam pengembangan (beta) — metrik dampak ditambahkan setelah rilis"],
+  atGlance: [
+    { value: "22", label: "kapabilitas read-only" },
+    { value: "3", label: "bahasa (Inggris, Indonesia, Melayu)" },
+    { value: "0", label: "akses tulis (read-only by design)" },
+    { value: "Solo", label: "dari ide sampai implementasi" },
+  ],
+  toc: [
+    "Masalahnya",
+    "Konteks",
+    "Yang dibangun",
+    "Cara kerja",
+    "Keputusan penting",
+    "Guardrail & keamanan",
+    "Hasil",
+    "Selanjutnya",
+    "Peran saya",
+  ],
 };
 
 {/* TODO(rizki): public/work/neta/neta-hero.png belum ada — taruh file
@@ -18,53 +38,75 @@ pengganti. */}
 
 Customer butuh cara yang lebih cepat untuk mendapatkan insight dari data akuntansi mereka sendiri, dan tim internal butuh bantuan menyelesaikan masalah customer.
 
+## Konteks
+
+AMS adalah ERP akuntansi cloud multi-tenant yang dipakai di 4 negara Asia Tenggara. Setiap perusahaan customer punya data, user, dan izin menu berbasis role sendiri, jadi fitur AI apa pun harus menghormati batas tenant dan role user sejak awal.
+
 ## Yang dibangun
 
-Asisten AI di dalam aplikasi, di dalam ERP akuntansi cloud multi-tenant (AMS). User bertanya dengan bahasa sehari-hari dan mendapat jawaban dari data akuntansi perusahaannya sendiri, tanpa setup. Setiap jawaban terhubung ke laporan terkait. Juga mengusulkan nama produk dan maskot untuk kebutuhan marketing.
+Asisten AI di dalam aplikasi. User bertanya dengan bahasa sehari-hari dan mendapat jawaban dari data akuntansi perusahaannya sendiri, tanpa setup. Setiap jawaban terhubung ke laporan terkait supaya bisa diverifikasi sendiri. Juga mengusulkan nama produk dan maskot untuk kebutuhan marketing.
 
-## Kapabilitas
-
-22 kapabilitas read-only: P&L, balance sheet, trial balance, cash flow, saldo bank, saldo akun, top customer dan supplier, ringkasan customer dan supplier, piutang dan utang yang overdue, breakdown penjualan, pengeluaran terbesar, tren pengeluaran bulanan, transaksi terbesar, pencarian transaksi, P&L per project, ringkasan pajak GST/SST, info perusahaan, diagnosis mismatch trial-balance, dan daftar kapabilitas.
-
-## Guardrail
-
-Read-only, tanpa create, edit, atau delete. Angka selalu berasal dari database, tidak pernah dibuat oleh model. Isolasi data per perusahaan. Mengikuti izin menu berbasis role setiap user. Hanya menjawab dalam 22 kapabilitasnya, dan mengarahkan pertanyaan opini, forecast, atau saran bisnis ke Support. Limit 30 pertanyaan/jam/user dan 200k token/hari/perusahaan. Riwayat chat 90 hari. Bahasa Inggris, Indonesia, dan Melayu.
+<CapabilityGrid groups={[
+  { title: "Laporan keuangan", items: "P&L, balance sheet, trial balance, cash flow" },
+  { title: "Kas & akun", items: "Saldo bank, saldo satu akun" },
+  { title: "Customer & piutang", items: "Top customer, ringkasan satu customer, piutang overdue" },
+  { title: "Supplier & utang", items: "Top supplier, ringkasan satu supplier, utang overdue" },
+  { title: "Penjualan & pengeluaran", items: "Breakdown penjualan, pengeluaran terbesar, tren pengeluaran bulanan" },
+  { title: "Transaksi", items: "Transaksi terbesar, pencarian transaksi" },
+  { title: "Project & pajak", items: "P&L per project, ringkasan pajak GST/SST" },
+  { title: "Bantuan & diagnostik", items: "Info perusahaan, diagnosis kenapa trial balance tidak balance, daftar kapabilitas" },
+]} />
 
 ## Cara kerja
 
-<div className="mt-6 flex flex-col gap-3 md:flex-row md:items-stretch md:gap-2">
-  <div className="flex-1 rounded-card border border-line p-4">
-    <span className="text-sm text-accent">01</span>
-    <p className="mt-2 text-sm text-ink">User bertanya di panel chat</p>
-  </div>
-  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
-  <div className="flex-1 rounded-card border border-line p-4">
-    <span className="text-sm text-accent">02</span>
-    <p className="mt-2 text-sm text-ink">Neta memilih salah satu dari 22 kapabilitasnya</p>
-  </div>
-  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
-  <div className="flex-1 rounded-card border border-line p-4">
-    <span className="text-sm text-accent">03</span>
-    <p className="mt-2 text-sm text-ink">Memeriksa company ID dan izin role user</p>
-  </div>
-  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
-  <div className="flex-1 rounded-card border border-line p-4">
-    <span className="text-sm text-accent">04</span>
-    <p className="mt-2 text-sm text-ink">Mengambil angka dari database</p>
-  </div>
-  <div aria-hidden="true" className="hidden items-center text-muted md:flex">→</div>
-  <div className="flex-1 rounded-card border border-line p-4">
-    <span className="text-sm text-accent">05</span>
-    <p className="mt-2 text-sm text-ink">Menjawab dengan bahasa sehari-hari plus link ke laporan terkait</p>
-  </div>
-</div>
+<FlowDiagram
+  steps={[
+    "User bertanya di panel chat",
+    "Neta memilih salah satu dari 22 kapabilitasnya",
+    "Memeriksa company ID + izin role user",
+    "Query angka dari database (read-only)",
+    "Menjawab dengan bahasa sehari-hari + link ke laporan",
+  ]}
+  branch={{
+    afterIndex: 1,
+    label: "Pertanyaan di luar 22 kapabilitas (opini, forecast, saran bisnis)",
+    to: "Diarahkan ke Support",
+  }}
+  caption="Angka selalu berasal dari database; model hanya menjelaskannya."
+  ariaLabel="Alur permintaan: user bertanya di panel chat, Neta memilih salah satu dari 22 kapabilitasnya, memeriksa company ID dan izin role user, meng-query angka dari database secara read-only, lalu menjawab dengan bahasa sehari-hari plus link ke laporan. Cabang samping: pertanyaan di luar 22 kapabilitas, seperti opini, forecast, atau saran bisnis, diarahkan ke Support."
+/>
 
-*Tanpa screenshot di sini — layar AMS memuat data dan kredensial klien. Diagram di atas adalah seluruh interaksinya.*
+<LayerDiagram
+  layers={[
+    "Akses read-only",
+    "Isolasi data per perusahaan",
+    "Izin menu berbasis role",
+    "Lingkup topik: hanya 22 kapabilitas",
+    "Limit pemakaian: 30 pertanyaan/jam/user, 200k token/hari/perusahaan",
+    "Riwayat chat 90 hari",
+  ]}
+  caption="Enam lapis guardrail, masing-masing lebih sempit dari sebelumnya."
+  ariaLabel="Lapisan guardrail, dari luar ke dalam: akses read-only, isolasi data per perusahaan, izin menu berbasis role, lingkup topik terbatas pada 22 kapabilitas, limit pemakaian 30 pertanyaan per jam per user dan 200 ribu token per hari per perusahaan, dan riwayat chat 90 hari."
+/>
+
+## Keputusan penting
+
+- **Read-only by design:** asisten tidak bisa create, edit, atau delete transaksi, jadi jawaban yang salah tidak akan pernah mengubah pembukuan.
+- **Angka dari database, bukan dari model:** model memilih kapabilitas dan menjelaskan hasilnya; angkanya sendiri di-query.
+- **Model DeepSeek Flash:** dipilih karena biayanya rendah, penting untuk fitur yang tersedia di semua tenant.
+- **Jawaban + link laporan:** setiap jawaban menunjuk ke laporan sumbernya supaya user bisa mengecek sendiri.
+- **Lingkup ketat:** pertanyaan opini, forecast, dan saran bisnis diarahkan ke Support, bukan dijawab AI.
+
+<TodoNote>TODO(rizki): opsional, 2–3 kalimat dengan kata-kata kamu sendiri soal bagian tersulit membangunnya.</TodoNote>
+
+## Hasil
+
+Dalam pengembangan (beta). Metrik dampak akan ditambahkan setelah rilis (rencana: jumlah perusahaan dan user, pertanyaan per bulan, waktu yang dihemat, tiket support berkurang, feedback user).
+
+## Selanjutnya
+
+Pertanyaan inventory/stok, payroll, dan membaca dokumen yang diupload (OCR untuk dokumen direncanakan di fase 5). Meningkatkan konsistensi bahasa (jawaban kadang masih campur bahasa Melayu).
 
 ## Peran saya
 
 Seorang diri, dari ide sampai implementasi.
-
-## Status
-
-Dalam pengembangan (beta). Metrik dampak akan ditambahkan setelah rilis.

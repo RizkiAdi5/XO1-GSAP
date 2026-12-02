@@ -9,6 +9,16 @@ export type CaseStudyMeta = {
   liveUrl?: string;
   summary: string;
   results: string[];
+  /**
+   * The expanded template (3-4 stat cards + sticky table of contents).
+   * Optional: older/shorter case studies (e.g. finance-system) fall back to
+   * the plain results grid instead.
+   */
+  atGlance?: { value: string; label: string }[];
+  /** Section heading labels, in order — must exactly match the mdx body's
+   * h2 text (same locale), since the TOC and the heading ids are both
+   * derived from this same string via slugifyHeading. */
+  toc?: string[];
 };
 
 // Order here also drives "next case study" navigation on the case study page.
